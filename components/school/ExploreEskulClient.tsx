@@ -20,36 +20,49 @@ import {
   type ExtracurricularCategory,
   type ExtracurricularItem,
 } from "@/data/skanicData";
+import { ExtracurricularSvgMockup } from "./ExtracurricularSvgMockups";
 
-function ExtracurricularIcon({
+function ExtracurricularBadgeIcon({
   iconKey,
 }: {
   iconKey: ExtracurricularItem["iconKey"];
 }) {
   switch (iconKey) {
     case "paskibra":
-      return <Flag className="h-5 w-5" />;
+      return <Flag className="h-4 w-4" />;
     case "pramuka":
-      return <Compass className="h-5 w-5" />;
+      return <Compass className="h-4 w-4" />;
     case "rohis":
-      return <BookOpen className="h-5 w-5" />;
+      return <BookOpen className="h-4 w-4" />;
     case "english":
-      return <Languages className="h-5 w-5" />;
+      return <Languages className="h-4 w-4" />;
     case "pmr":
-      return <HeartPulse className="h-5 w-5" />;
+      return <HeartPulse className="h-4 w-4" />;
     case "voli":
-      return <CircleDot className="h-5 w-5" />;
+      return <CircleDot className="h-4 w-4" />;
     case "basket":
-      return <Medal className="h-5 w-5" />;
+      return <Medal className="h-4 w-4" />;
     case "futsal":
-      return <Trophy className="h-5 w-5" />;
+      return <Trophy className="h-4 w-4" />;
   }
 }
 
-const CATEGORY_ICON_STYLE: Record<ExtracurricularItem["category"], string> = {
-  Kepemimpinan: "bg-blue-50 text-[#2563EB]",
-  "Akademik & Sosial": "bg-violet-50 text-violet-600",
-  Olahraga: "bg-amber-50 text-amber-600",
+const CATEGORY_STYLE: Record<
+  ExtracurricularItem["category"],
+  { badge: string; icon: string }
+> = {
+  Kepemimpinan: {
+    badge: "border-blue-200 bg-blue-50 text-blue-700",
+    icon: "bg-blue-100 text-[#2563EB]",
+  },
+  "Akademik & Sosial": {
+    badge: "border-violet-200 bg-violet-50 text-violet-700",
+    icon: "bg-violet-100 text-violet-600",
+  },
+  Olahraga: {
+    badge: "border-amber-200 bg-amber-50 text-amber-700",
+    icon: "bg-amber-100 text-amber-600",
+  },
 };
 
 export function ExploreEskulClient() {
@@ -73,9 +86,8 @@ export function ExploreEskulClient() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`relative rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                  active ? "text-white" : "text-[#64748B] hover:text-[#0F172A]"
-                }`}
+                className={`relative rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${active ? "text-white" : "text-[#64748B] hover:text-[#0F172A]"
+                  }`}
               >
                 {active && (
                   <motion.span
@@ -95,59 +107,79 @@ export function ExploreEskulClient() {
         </span>
       </div>
 
-      {/* Cards Grid */}
+      {/* Responsive Cards Grid */}
       <motion.div
         layout
         className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
       >
         <AnimatePresence mode="popLayout">
-          {filtered.map((item, idx) => (
-            <motion.article
-              key={item.id}
-              layout
-              initial={{ opacity: 0, y: 14, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.25, delay: idx * 0.03 }}
-              whileHover={{ y: -4 }}
-              className="flex flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-2xs transition-shadow duration-200 hover:border-blue-200 hover:shadow-md"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div
-                    className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
-                      CATEGORY_ICON_STYLE[item.category]
-                    }`}
-                  >
-                    <ExtracurricularIcon iconKey={item.iconKey} />
+          {filtered.map((item, idx) => {
+            const style = CATEGORY_STYLE[item.category];
+            return (
+              <motion.article
+                key={item.id}
+                layout
+                initial={{ opacity: 0, y: 14, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.25, delay: idx * 0.03 }}
+                whileHover={{ y: -5 }}
+                className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white p-4 shadow-2xs transition-all duration-200 hover:border-blue-200 hover:shadow-lg"
+              >
+                <div>
+                  {/* Top Vector SVG Mockup with Subtle Scale on Hover */}
+                  <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-slate-50">
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                      className="origin-center"
+                    >
+                      <ExtracurricularSvgMockup id={item.id} />
+                    </motion.div>
                   </div>
-                  <span className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-bold text-[#64748B]">
-                    {item.category}
-                  </span>
+
+                  {/* Header Badge Row */}
+                  <div className="mt-4 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <div
+                        className={`flex h-8 w-8 items-center justify-center rounded-xl ${style.icon}`}
+                      >
+                        <ExtracurricularBadgeIcon iconKey={item.iconKey} />
+                      </div>
+                      <h2 className="font-heading text-base font-extrabold text-[#0F172A]">
+                        {item.name}
+                      </h2>
+                    </div>
+
+                    <span
+                      className={`rounded-lg border px-2 py-0.5 text-[11px] font-bold ${style.badge}`}
+                    >
+                      {item.category}
+                    </span>
+                  </div>
+
+                  {/* Description */}
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#64748B]">
+                    {item.description}
+                  </p>
                 </div>
 
-                <h2 className="mt-4 font-heading text-lg font-extrabold text-[#0F172A]">
-                  {item.name}
-                </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#64748B]">
-                  {item.description}
-                </p>
-              </div>
-
-              <div className="mt-5 space-y-2 border-t border-slate-100 pt-4 text-xs">
-                <div className="flex items-center gap-2 text-[#0F172A]">
-                  <Calendar className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
-                  <span className="font-semibold">Jadwal:</span>
-                  <span className="text-[#64748B]">{item.schedule}</span>
+                {/* Footer Metadata */}
+                <div className="mt-4 space-y-2 border-t border-slate-100 pt-3 text-xs">
+                  <div className="flex items-center gap-2 text-[#0F172A]">
+                    <Calendar className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
+                    <span className="font-semibold">Jadwal:</span>
+                    <span className="text-[#64748B]">{item.schedule}</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-[#0F172A]">
+                    <Award className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
+                    <span className="font-semibold">Fokus:</span>
+                    <span className="text-[#64748B]">{item.focus}</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-[#0F172A]">
-                  <Award className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
-                  <span className="font-semibold">Fokus:</span>
-                  <span className="text-[#64748B]">{item.focus}</span>
-                </div>
-              </div>
-            </motion.article>
-          ))}
+              </motion.article>
+            );
+          })}
         </AnimatePresence>
       </motion.div>
     </main>

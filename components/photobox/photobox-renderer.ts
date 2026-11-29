@@ -1,10 +1,17 @@
 import type { MajorCode } from "@/lib/types";
+import {
+  ACCESSORY_SVG_DATA,
+  PHOTOBOX_ACCESSORY_CATALOG,
+  type PhotoboxPlacedAccessory,
+} from "./PhotoboxAccessories";
 
 export type PhotoboxFrameId =
   | "classic-white"
-  | "royal-blue"
+  | "sky-blue"
   | "emerald-teal"
-  | "dark-slate";
+  | "warm-khaki"
+  | "tech-grid"
+  | "midnight-studio";
 
 export type PhotoboxColorFilterId =
   | "original"
@@ -24,52 +31,86 @@ export type PhotoboxStickerId =
 export const PHOTOBOX_FRAMES: {
   id: PhotoboxFrameId;
   label: string;
+  description: string;
   bg: string;
   border: string;
   slotBg: string;
   titleColor: string;
   subColor: string;
   accent: string;
+  badgeBg: string;
 }[] = [
   {
     id: "classic-white",
-    label: "SKANIC Classic White",
+    label: "Classic Polaroid White",
+    description: "Putih bersih dengan tipografi biru SKANIC dan aksen elegan",
     bg: "#FFFFFF",
     border: "#E2E8F0",
     slotBg: "#F1F5F9",
     titleColor: "#0F172A",
     subColor: "#2563EB",
     accent: "#2563EB",
+    badgeBg: "#EFF6FF",
   },
   {
-    id: "royal-blue",
-    label: "Royal Blue Edition",
-    bg: "#1D4ED8",
-    border: "#1E40AF",
-    slotBg: "#1E3A8A",
-    titleColor: "#FFFFFF",
-    subColor: "#BFDBFE",
-    accent: "#FBBF24",
+    id: "sky-blue",
+    label: "SKANIC Sky Blue",
+    description: "Gradasi lembut biru langit khas portal SKANIC dengan watermark SKANIC 27",
+    bg: "#E0F2FE",
+    border: "#BAE6FD",
+    slotBg: "#F0F9FF",
+    titleColor: "#0369A1",
+    subColor: "#0284C7",
+    accent: "#0284C7",
+    badgeBg: "#FFFFFF",
   },
   {
     id: "emerald-teal",
-    label: "Emerald Teal Strip",
-    bg: "#0F766E",
-    border: "#115E59",
-    slotBg: "#134E4A",
+    label: "Emerald Teal Edition",
+    description: "Senada dengan Twibbon resmi SKANIC & aksen kuning hangat",
+    bg: "#064E3B",
+    border: "#047857",
+    slotBg: "#065F46",
     titleColor: "#FFFFFF",
-    subColor: "#CCFBF1",
-    accent: "#FBBF24",
+    subColor: "#A7F3D0",
+    accent: "#F59E0B",
+    badgeBg: "#047857",
   },
   {
-    id: "dark-slate",
-    label: "Minimalist Dark Slate",
+    id: "warm-khaki",
+    label: "Warm Khaki Teacher",
+    description: "Nuansa hangat seragam guru SKANIC dengan tipografi cokelat estetik",
+    bg: "#F5EFE6",
+    border: "#E8DFD0",
+    slotBg: "#EFE8DC",
+    titleColor: "#451A03",
+    subColor: "#78350F",
+    accent: "#B45309",
+    badgeBg: "#FAF6F0",
+  },
+  {
+    id: "tech-grid",
+    label: "Vokasi Tech Grid",
+    description: "Latar blueprint teknik abu-abu lembut dengan kode 5 jurusan",
+    bg: "#F1F5F9",
+    border: "#CBD5E1",
+    slotBg: "#E2E8F0",
+    titleColor: "#0F172A",
+    subColor: "#475569",
+    accent: "#2563EB",
+    badgeBg: "#FFFFFF",
+  },
+  {
+    id: "midnight-studio",
+    label: "Midnight Studio",
+    description: "Slate gelap matte modern yang memberi kontras tinggi pada foto",
     bg: "#0F172A",
     border: "#1E293B",
     slotBg: "#1E293B",
     titleColor: "#F8FAFC",
-    subColor: "#93C5FD",
-    accent: "#3B82F6",
+    subColor: "#94A3B8",
+    accent: "#38BDF8",
+    badgeBg: "#1E293B",
   },
 ];
 
@@ -115,8 +156,9 @@ export const PHOTOBOX_STICKERS: {
 
 export const FOOTER_TEXT_PRESETS = [
   "Selamat Datang di SKANIC",
-  "SKANIC Open House 2027",
-  "Siap Berkarya di SMKN 1 Ciomas",
+  "SKANIC Open House 2027 — Siap Berkarya",
+  "Calon Siswa SMKN 1 Ciomas 2027",
+  "SMK Bisa, SMK Hebat, SKANIC Juara",
 ];
 
 interface Rect {
@@ -126,7 +168,7 @@ interface Rect {
   h: number;
 }
 
-function getLayoutSpec(count: number): {
+export function getLayoutSpec(count: number): {
   width: number;
   height: number;
   slots: Rect[];
@@ -135,7 +177,7 @@ function getLayoutSpec(count: number): {
   const pad = 64;
   const topHeader = 110;
   const gap = 28;
-  const footerHeight = 190;
+  const footerHeight = 230;
 
   // 1 photo: classic polaroid card
   if (count === 1) {
@@ -147,7 +189,7 @@ function getLayoutSpec(count: number): {
       width,
       height,
       slots: [{ x: pad, y: topHeader, w: slotW, h: slotH }],
-      footerY: topHeader + slotH + 46,
+      footerY: topHeader + slotH + 36,
     };
   }
 
@@ -170,7 +212,7 @@ function getLayoutSpec(count: number): {
       width,
       height: lastBottom + footerHeight,
       slots,
-      footerY: lastBottom + 44,
+      footerY: lastBottom + 36,
     };
   }
 
@@ -195,7 +237,7 @@ function getLayoutSpec(count: number): {
       width,
       height: lastBottom + footerHeight,
       slots,
-      footerY: lastBottom + 44,
+      footerY: lastBottom + 36,
     };
   }
 
@@ -222,7 +264,7 @@ function getLayoutSpec(count: number): {
     width,
     height: lastBottom + footerHeight,
     slots,
-    footerY: lastBottom + 44,
+    footerY: lastBottom + 36,
   };
 }
 
@@ -257,17 +299,17 @@ function drawPillSticker(
   borderColor?: string
 ) {
   ctx.save();
-  ctx.font = "700 26px 'Plus Jakarta Sans', Inter, sans-serif";
+  ctx.font = "700 24px 'Plus Jakarta Sans', Inter, sans-serif";
   const metrics = ctx.measureText(text);
-  const pillW = metrics.width + 44;
-  const pillH = 52;
+  const pillW = metrics.width + 40;
+  const pillH = 48;
 
   ctx.fillStyle = bgColor;
-  drawRoundedRect(ctx, x, y, pillW, pillH, 26);
+  drawRoundedRect(ctx, x, y, pillW, pillH, 24);
   ctx.fill();
 
   if (borderColor) {
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 2;
     ctx.strokeStyle = borderColor;
     ctx.stroke();
   }
@@ -315,6 +357,7 @@ export interface RenderPhotoboxParams {
   frameId: PhotoboxFrameId;
   filterId: PhotoboxColorFilterId;
   stickers: PhotoboxStickerId[];
+  placedAccessories?: PhotoboxPlacedAccessory[];
   footerText: string;
   visitorName?: string;
   desiredMajor?: MajorCode;
@@ -328,6 +371,7 @@ export async function renderPhotoboxDataUrl(
     frameId,
     filterId,
     stickers,
+    placedAccessories = [],
     footerText,
     visitorName,
     desiredMajor,
@@ -350,18 +394,71 @@ export async function renderPhotoboxDataUrl(
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
-  // Frame background
-  ctx.fillStyle = frame.bg;
-  ctx.fillRect(0, 0, layout.width, layout.height);
+  // 1. Frame Background Painting
+  if (frameId === "sky-blue") {
+    // Soft sky gradient
+    const grad = ctx.createLinearGradient(0, 0, 0, layout.height);
+    grad.addColorStop(0, "#E0F2FE");
+    grad.addColorStop(1, "#BAE6FD");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, layout.width, layout.height);
 
-  // Subtle top bar brand label
+    // Subtle decorative cloud/watermark in corner
+    ctx.save();
+    ctx.fillStyle = "rgba(2, 132, 199, 0.08)";
+    ctx.font = "900 120px 'Plus Jakarta Sans', sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("SKANIC 27", layout.width - 40, layout.height - 20);
+    ctx.restore();
+  } else if (frameId === "tech-grid") {
+    // Technical Blueprint Grid background
+    ctx.fillStyle = frame.bg;
+    ctx.fillRect(0, 0, layout.width, layout.height);
+
+    ctx.save();
+    ctx.strokeStyle = "rgba(71, 85, 105, 0.12)";
+    ctx.lineWidth = 1;
+    const gridSize = 40;
+    for (let x = 0; x < layout.width; x += gridSize) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, layout.height);
+      ctx.stroke();
+    }
+    for (let y = 0; y < layout.height; y += gridSize) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(layout.width, y);
+      ctx.stroke();
+    }
+
+    // Blueprint corner marks
+    ctx.strokeStyle = "rgba(37, 99, 235, 0.4)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(20, 20, layout.width - 40, layout.height - 40);
+    ctx.restore();
+  } else if (frameId === "emerald-teal") {
+    // Deep emerald gradient
+    const grad = ctx.createLinearGradient(0, 0, layout.width, layout.height);
+    grad.addColorStop(0, "#064E3B");
+    grad.addColorStop(0.5, "#047857");
+    grad.addColorStop(1, "#065F46");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, layout.width, layout.height);
+  } else {
+    ctx.fillStyle = frame.bg;
+    ctx.fillRect(0, 0, layout.width, layout.height);
+  }
+
+  // 2. Subtle Top Header Label
   ctx.fillStyle = frame.subColor;
-  ctx.font = "700 26px 'Plus Jakarta Sans', Inter, sans-serif";
+  ctx.font = "700 24px 'Plus Jakarta Sans', Inter, sans-serif";
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText("SMKN 1 CIOMAS  |  PHOTOBOX", 64, 58);
+  ctx.fillText("SMKN 1 CIOMAS  |  PHOTOBOX 2027", 64, 58);
 
-  // Load and draw each photo slot with cover scaling
+  // 3. Load & Draw Photo Slots
   const loadedPhotos = await Promise.all(
     photoDataUrls.slice(0, count).map((url) => loadImage(url))
   );
@@ -388,103 +485,127 @@ export async function renderPhotoboxDataUrl(
       ctx.drawImage(img, dx, dy, drawW, drawH);
     }
     ctx.restore();
+
+    // Subtle outline around slot
+    ctx.save();
+    ctx.strokeStyle = frame.border;
+    ctx.lineWidth = 1.5;
+    drawRoundedRect(ctx, slot.x, slot.y, slot.w, slot.h, 24);
+    ctx.stroke();
+    ctx.restore();
   });
 
-  // Footer Typography
+  // 4. Footer Section Typography (Multi-Row Layout - No Overlapping)
+  // Row 1: Main Title
   ctx.fillStyle = frame.titleColor;
-  ctx.font = "800 42px 'Plus Jakarta Sans', Inter, sans-serif";
+  ctx.font = "800 36px 'Plus Jakarta Sans', Inter, sans-serif";
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
-  ctx.fillText(footerText, 64, layout.footerY, layout.width - 360);
+  ctx.fillText(footerText, 64, layout.footerY, layout.width - 128);
 
-  if (visitorName) {
-    ctx.fillStyle = frame.subColor;
-    ctx.font = "600 26px Inter, sans-serif";
-    ctx.fillText(
-      `${visitorName}  •  SKANIC Open House 2027`,
-      64,
-      layout.footerY + 58,
-      layout.width - 360
-    );
-  } else {
-    ctx.fillStyle = frame.subColor;
-    ctx.font = "600 24px Inter, sans-serif";
-    ctx.fillText(
-      "SKANIC Open House 2027  •  SMK Pusat Keunggulan",
-      64,
-      layout.footerY + 58,
-      layout.width - 360
-    );
-  }
+  // Row 2: Subtitle / Visitor Name
+  ctx.fillStyle = frame.subColor;
+  ctx.font = "600 22px Inter, sans-serif";
+  const subText = visitorName
+    ? `${visitorName}  •  SMKN 1 Ciomas Open House 2027`
+    : "SMK Pusat Keunggulan  •  PPLG • Animasi • BCF • TO • TPFL";
+  ctx.fillText(subText, 64, layout.footerY + 46, layout.width - 128);
 
-  // Exclusive SKANIC Stickers placed cleanly on margins (never covering faces)
+  // 5. Margin Static Stickers & Badges (Row 3: Dedicated Badges Row, Never Colliding with Text)
   if (stickers.includes("logo")) {
     try {
       const logo = await loadImage("/assets/logo-skanic.png");
-      const logoH = 74;
-      const logoW = logoH * (logo.naturalWidth / Math.max(logo.naturalHeight, 1));
-      ctx.drawImage(logo, layout.width - 64 - logoW, 20, logoW, logoH);
+      const logoH = 72;
+      const logoW =
+        logoH * (logo.naturalWidth / Math.max(logo.naturalHeight, 1));
+      ctx.drawImage(logo, layout.width - 64 - logoW, 22, logoW, logoH);
     } catch {
-      // Ignore if logo fails
+      // Ignore if logo unavailable
     }
   }
 
-  let badgeCursorX = layout.width - 64;
-  const badgeRowY = layout.footerY + 10;
-
-  if (stickers.includes("date-ribbon")) {
-    const w = drawPillSticker(
-      ctx,
-      badgeCursorX - 110,
-      badgeRowY,
-      "2027",
-      "#F59E0B",
-      "#FFFFFF"
-    );
-    badgeCursorX -= w + 12;
-  }
+  // Row 3 for Badges at layout.footerY + 92 (distinct vertical line!)
+  let badgeCursorX = 64;
+  const badgeRowY = layout.footerY + 92;
 
   if (stickers.includes("smk-pk")) {
     const w = drawPillSticker(
       ctx,
-      badgeCursorX - 150,
+      badgeCursorX,
       badgeRowY,
       "SMK PK",
-      frameId === "classic-white" ? "#EFF6FF" : "#FFFFFF",
-      "#1D4ED8",
-      "#BFDBFE"
+      frame.id === "midnight-studio" ? "#38BDF8" : "#2563EB",
+      "#FFFFFF"
     );
-    badgeCursorX -= w + 12;
+    badgeCursorX += w + 14;
   }
 
   if (stickers.includes("major-badge") && desiredMajor) {
-    drawPillSticker(
+    const w = drawPillSticker(
       ctx,
-      64,
-      layout.footerY + 98,
-      `JURUSAN ${desiredMajor}`,
-      frameId === "classic-white" ? "#2563EB" : "#FBBF24",
-      frameId === "classic-white" ? "#FFFFFF" : "#0F172A"
+      badgeCursorX,
+      badgeRowY,
+      desiredMajor,
+      "#10B981",
+      "#FFFFFF"
     );
+    badgeCursorX += w + 14;
   }
 
-  if (stickers.includes("skanic-27")) {
-    drawPillSticker(
+  if (stickers.includes("date-ribbon")) {
+    const w = drawPillSticker(
       ctx,
-      layout.width - 240,
-      layout.footerY + 84,
-      "SKANIC 27",
+      badgeCursorX,
+      badgeRowY,
+      "2027",
       frame.accent,
-      frameId === "royal-blue" || frameId === "emerald-teal"
-        ? "#0F172A"
-        : "#FFFFFF"
+      "#FFFFFF"
     );
+    badgeCursorX += w + 14;
   }
 
   if (stickers.includes("sparkle")) {
-    drawSparkleVector(ctx, layout.width - 285, 58, 22, "#FBBF24");
-    drawSparkleVector(ctx, 44, layout.footerY + 20, 16, frame.accent);
+    drawSparkleVector(ctx, badgeCursorX + 16, badgeRowY + 24, 14, frame.accent);
   }
 
-  return canvas.toDataURL("image/png", 1.0);
+  // 6. Placed Interactive Cute Accessories (Vector SVG HD Die-cut Stickers)
+  if (placedAccessories && placedAccessories.length > 0) {
+    for (const acc of placedAccessories) {
+      try {
+        const svgString = ACCESSORY_SVG_DATA[acc.type];
+        if (!svgString) continue;
+
+        const meta =
+          PHOTOBOX_ACCESSORY_CATALOG.find((m) => m.type === acc.type) ??
+          PHOTOBOX_ACCESSORY_CATALOG[0];
+
+        // Proportional scale strictly synced with preview
+        const scaleVal = typeof acc.scale === "number" ? acc.scale : 1.0;
+        const drawW = (meta.baseWidthPct / 100) * layout.width * scaleVal;
+        const drawH = drawW * (meta.aspectRatio || 1);
+
+        // Position from normalized percentage
+        const posX = (acc.x / 100) * layout.width;
+        const posY = (acc.y / 100) * layout.height;
+
+        const dataUri =
+          "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString);
+        const accImg = await loadImage(dataUri);
+
+        ctx.save();
+        ctx.drawImage(
+          accImg,
+          posX - drawW / 2,
+          posY - drawH / 2,
+          drawW,
+          drawH
+        );
+        ctx.restore();
+      } catch (err) {
+        console.error("Failed to render accessory on canvas:", acc.type, err);
+      }
+    }
+  }
+
+  return canvas.toDataURL("image/png");
 }
