@@ -77,8 +77,8 @@ export function ExploreEskulClient() {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 pb-24 sm:px-6 sm:py-8">
       {/* Animated Category Filter Bar */}
-      <div className="-mt-10 relative z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-lg shadow-slate-900/5">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="-mt-10 relative z-20 flex flex-col gap-2 rounded-2xl border border-[#E2E8F0] bg-white p-2.5 shadow-lg shadow-slate-900/5 md:flex-row md:items-center md:justify-between">
+        <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 md:pb-0">
           {EXTRACURRICULAR_CATEGORIES.map((category) => {
             const active = selectedCategory === category;
             return (
@@ -86,7 +86,7 @@ export function ExploreEskulClient() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`relative rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${active ? "text-white" : "text-[#64748B] hover:text-[#0F172A]"
+                className={`relative min-h-[40px] shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${active ? "text-white" : "text-[#64748B] hover:text-[#0F172A]"
                   }`}
               >
                 {active && (
@@ -102,7 +102,7 @@ export function ExploreEskulClient() {
           })}
         </div>
 
-        <span className="px-3 text-xs font-semibold text-[#64748B]">
+        <span className="shrink-0 px-2 text-xs font-semibold text-[#64748B] md:px-3">
           Menampilkan {filtered.length} Ekstrakurikuler
         </span>
       </div>

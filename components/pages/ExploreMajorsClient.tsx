@@ -173,8 +173,8 @@ export function ExploreMajorsClient() {
 
       {activeTab === "majors" ? (
         <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Major Selector Sidebar */}
-          <div className="flex flex-row gap-2.5 overflow-x-auto pb-1 lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0">
+          {/* Major Selector Sidebar (Horizontal scrollable pill bar on mobile, vertical stack on desktop) */}
+          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 lg:col-span-4 lg:grid lg:grid-cols-1 lg:gap-2.5 lg:overflow-visible lg:pb-0">
             {MAJORS_DATA.map((major) => {
               const active = major.code === selectedMajor;
               const itemTheme = MAJOR_THEMES[major.code];
@@ -183,24 +183,24 @@ export function ExploreMajorsClient() {
                   key={major.code}
                   type="button"
                   onClick={() => setSelectedMajor(major.code)}
-                  className={`flex shrink-0 items-center gap-3 rounded-2xl border p-4 text-left transition-all lg:w-full ${
+                  className={`flex min-h-[44px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-2xl border px-3.5 py-2.5 text-left transition-all lg:w-full lg:gap-3 lg:p-4 lg:whitespace-normal ${
                     active
                       ? `bg-white shadow-sm ${itemTheme.activeBorder}`
                       : "border-[#E2E8F0] bg-white hover:border-slate-300"
                   }`}
                 >
                   <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors lg:h-10 lg:w-10 ${
                       active ? itemTheme.iconBg : "bg-[#F8FAFC] text-[#475569]"
                     }`}
                   >
                     <MajorIcon code={major.code} />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-heading text-sm font-bold text-[#0F172A]">
+                    <p className="font-heading text-xs font-bold text-[#0F172A] sm:text-sm">
                       {major.code}
                     </p>
-                    <p className="truncate text-xs text-[#475569]">
+                    <p className="hidden truncate text-xs text-[#475569] lg:block">
                       {major.name}
                     </p>
                   </div>

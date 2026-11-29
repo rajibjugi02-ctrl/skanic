@@ -92,7 +92,7 @@ export function ExtracurricularSection() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-1.5">
+        <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-1.5">
           {EXTRACURRICULAR_CATEGORIES.map((category) => {
             const active = selectedCategory === category;
             return (
@@ -100,7 +100,7 @@ export function ExtracurricularSection() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`relative rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${active ? "text-white" : "text-[#475569] hover:text-[#0F172A]"
+                className={`relative min-h-[38px] shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${active ? "text-white" : "text-[#475569] hover:text-[#0F172A]"
                   }`}
               >
                 {active && (

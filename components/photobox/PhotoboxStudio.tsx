@@ -580,7 +580,7 @@ export function PhotoboxStudio() {
                 <h2 className="font-heading text-sm font-bold text-[#0F172A]">
                   Pilih Tema Frame Background (6 Pilihan)
                 </h2>
-                <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <div className="no-scrollbar mt-2.5 flex flex-nowrap gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0">
                   {PHOTOBOX_FRAMES.map((frame) => {
                     const active = frame.id === frameId;
                     return (
@@ -588,7 +588,7 @@ export function PhotoboxStudio() {
                         key={frame.id}
                         type="button"
                         onClick={() => setFrameId(frame.id)}
-                        className={`group relative flex flex-col rounded-2xl border p-3 text-left transition-all ${
+                        className={`group relative flex w-[200px] shrink-0 flex-col rounded-2xl border p-3 text-left transition-all sm:w-auto ${
                           active
                             ? "border-[#2563EB] bg-blue-50/60 shadow-xs"
                             : "border-[#E2E8F0] bg-white hover:border-slate-300"
@@ -633,7 +633,7 @@ export function PhotoboxStudio() {
                     {stickers.length} aktif
                   </span>
                 </div>
-                <div className="mt-2.5 flex flex-wrap gap-2">
+                <div className="no-scrollbar mt-2.5 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
                   {PHOTOBOX_STICKERS.map((st) => {
                     const active = stickers.includes(st.id);
                     return (
@@ -641,7 +641,7 @@ export function PhotoboxStudio() {
                         key={st.id}
                         type="button"
                         onClick={() => toggleSticker(st.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
+                        className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
                           active
                             ? "border-[#2563EB] bg-blue-50 text-[#2563EB]"
                             : "border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] hover:border-slate-300"
@@ -671,7 +671,7 @@ export function PhotoboxStudio() {
               </div>
 
               {/* Kategori Filter Tabs */}
-              <div className="flex gap-1.5 overflow-x-auto pb-1 text-xs">
+              <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 text-xs">
                 {(
                   ["Semua", "Sekolah", "Vokasi", "Stiker Lucu"] as const
                 ).map((cat) => (
@@ -679,7 +679,7 @@ export function PhotoboxStudio() {
                     key={cat}
                     type="button"
                     onClick={() => setSelectedAccessoryCategory(cat)}
-                    className={`shrink-0 rounded-lg px-2.5 py-1 font-semibold transition-all ${
+                    className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-lg px-3 py-1 font-semibold transition-all ${
                       selectedAccessoryCategory === cat
                         ? "bg-[#2563EB] text-white"
                         : "border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] hover:text-[#0F172A]"
@@ -899,7 +899,7 @@ export function PhotoboxStudio() {
                   <Sliders className="h-4 w-4 text-[#2563EB]" />
                   <span>Tone Warna Foto</span>
                 </h2>
-                <div className="mt-2.5 grid grid-cols-3 gap-2 sm:grid-cols-5">
+                <div className="no-scrollbar mt-2.5 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0">
                   {PHOTOBOX_COLOR_FILTERS.map((f) => {
                     const active = f.id === filterId;
                     return (
@@ -907,7 +907,7 @@ export function PhotoboxStudio() {
                         key={f.id}
                         type="button"
                         onClick={() => setFilterId(f.id)}
-                        className={`rounded-xl border px-2 py-2 text-xs font-semibold transition-all ${
+                        className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all sm:px-2 ${
                           active
                             ? "border-[#2563EB] bg-blue-50 text-[#2563EB]"
                             : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-slate-300"
