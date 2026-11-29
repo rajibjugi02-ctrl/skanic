@@ -1,0 +1,15 @@
+export {
+  SCHOOL_PROFILE,
+  SCHOOL_STATS,
+  SCHOOL_FACILITIES,
+  SCHOOL_ACHIEVEMENTS,
+  SCHOOL_FAQS,
+  EXTRACURRICULAR_CATEGORIES,
+  EXTRACURRICULARS,
+  type SchoolStat,
+  type FacilityItem,
+  type AchievementItem,
+  type FaqItem,
+  type ExtracurricularCategory,
+  type ExtracurricularItem,
+} from "@/data/skanicData";
