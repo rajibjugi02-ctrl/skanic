@@ -27,6 +27,7 @@ import {
   PHOTOBOX_COLOR_FILTERS,
   PHOTOBOX_FRAMES,
   PHOTOBOX_STICKERS,
+  renderPhotoboxBlob,
   renderPhotoboxDataUrl,
   type PhotoboxColorFilterId,
   type PhotoboxFrameId,
@@ -113,6 +114,9 @@ export function PhotoboxStudio() {
   // Captured photos & rendered result
   const [capturedPhotos, setCapturedPhotos] = useState<string[]>([]);
   const [resultDataUrl, setResultDataUrl] = useState<string | null>(null);
+  const [fallbackPreviewUrl, setFallbackPreviewUrl] = useState<string | null>(
+    null
+  );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Drag tracking state
@@ -433,14 +437,14 @@ export function PhotoboxStudio() {
   };
 
   const handleDownloadResult = async () => {
-    if (!resultDataUrl) return;
+    if (!resultDataUrl || isRenderingHD) return;
     setIsRenderingHD(true);
     try {
       const finalName = includeVisitorName
         ? profile?.fullName || session?.user?.name || undefined
         : undefined;
 
-      const hdUrl = await renderPhotoboxDataUrl({
+      const { blob, dataUrl } = await renderPhotoboxBlob({
         photoDataUrls: capturedPhotos,
         frameId,
         filterId,
@@ -451,13 +455,38 @@ export function PhotoboxStudio() {
         desiredMajor: profile?.desiredMajor,
       });
 
+      const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
+      link.href = url;
       link.download = `skanic-photobox-2027-${Date.now()}.png`;
-      link.href = hdUrl;
+      link.rel = "noopener noreferrer";
+      link.style.display = "none";
+
+      document.body.appendChild(link);
       link.click();
-      showToast("Hasil SKANIC Photobox HD berhasil diunduh.");
+      document.body.removeChild(link);
+
+      window.setTimeout(() => {
+        URL.revokeObjectURL(url);
+      }, 1500);
+
+      // Detect iOS Safari or in-app WebView (WhatsApp/Instagram) where programmatic download may be blocked
+      const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+      const isIosOrInApp =
+        /iPhone|iPad|iPod/i.test(ua) ||
+        /WhatsApp|Instagram|FBAN|FBAV|Line/i.test(ua);
+
+      if (isIosOrInApp) {
+        setFallbackPreviewUrl(dataUrl);
+        showToast("Tekan dan tahan gambar untuk menyimpan ke Galeri HP.");
+      } else {
+        showToast("Hasil SKANIC Photobox HD berhasil diunduh.");
+      }
     } catch {
-      showToast("Gagal mengunduh gambar. Silakan coba kembali.");
+      if (resultDataUrl) {
+        setFallbackPreviewUrl(resultDataUrl);
+      }
+      showToast("Browser membatasi unduhan otomatis. Silakan simpan manual.");
     } finally {
       setIsRenderingHD(false);
     }
@@ -478,7 +507,61 @@ export function PhotoboxStudio() {
   );
 
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 pb-24 sm:px-6 sm:py-8">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 pb-28 sm:px-6 sm:py-8">
+      {/* Fallback Modal for iOS Safari / In-App Browsers where auto-download is blocked */}
+      <AnimatePresence>
+        {fallbackPreviewUrl && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setFallbackPreviewUrl(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xs"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-sm rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-2xl"
+            >
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="font-heading text-sm font-extrabold text-[#0F172A]">
+                  Simpan Foto HD ke Perangkat
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setFallbackPreviewUrl(null)}
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  aria-label="Tutup"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <p className="mb-3 text-xs leading-relaxed text-[#64748B]">
+                Tekan dan tahan gambar di bawah ini, lalu pilih{" "}
+                <strong className="text-[#0F172A]">Simpan ke Foto</strong> atau{" "}
+                <strong className="text-[#0F172A]">Download Image</strong>.
+              </p>
+              <div className="max-h-[60vh] overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50 p-1">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={fallbackPreviewUrl}
+                  alt="Simpan SKANIC Photobox HD"
+                  className="h-auto w-full rounded-xl object-contain"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => setFallbackPreviewUrl(null)}
+                className="mt-4 w-full rounded-2xl bg-[#2563EB] py-2.5 text-xs font-bold text-white"
+              >
+                Selesai
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       {/* Toast Notification */}
       <AnimatePresence>
         {toastMessage && (
@@ -906,7 +989,10 @@ export function PhotoboxStudio() {
                       <button
                         key={f.id}
                         type="button"
-                        onClick={() => setFilterId(f.id)}
+                        onClick={() => {
+                          setFilterId(f.id);
+                          showToast(`Filter "${f.label}" diterapkan.`);
+                        }}
                         className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all sm:px-2 ${
                           active
                             ? "border-[#2563EB] bg-blue-50 text-[#2563EB]"
@@ -1038,14 +1124,14 @@ export function PhotoboxStudio() {
               </div>
 
               {/* Action Buttons */}
-              <div className="mt-5 grid w-full max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="relative z-20 mt-5 grid w-full max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
                 <motion.button
                   type="button"
                   whileHover={{ scale: 1.015 }}
                   whileTap={{ scale: 0.97 }}
                   disabled={isRenderingHD}
                   onClick={handleDownloadResult}
-                  className="flex items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-4 py-3 text-sm font-bold text-white shadow-md shadow-blue-900/15 transition-colors hover:bg-[#2563EB] disabled:opacity-60"
+                  className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-4 py-3 text-sm font-bold text-white shadow-md shadow-blue-900/15 transition-colors hover:bg-[#2563EB] disabled:opacity-60"
                 >
                   {isRenderingHD ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -1059,12 +1145,20 @@ export function PhotoboxStudio() {
                   type="button"
                   whileTap={{ scale: 0.97 }}
                   onClick={handleRetake}
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-bold text-[#0F172A] transition-colors hover:bg-slate-50"
+                  className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-bold text-[#0F172A] transition-colors hover:bg-slate-50"
                 >
                   <RotateCcw className="h-4 w-4" />
                   <span>Ambil Foto Ulang</span>
                 </motion.button>
               </div>
+
+              <button
+                type="button"
+                onClick={() => setFallbackPreviewUrl(resultDataUrl)}
+                className="relative z-20 mt-3 text-xs font-semibold text-[#64748B] underline-offset-2 hover:text-[#2563EB] hover:underline"
+              >
+                Tidak terunduh otomatis di HP? Buka tampilan simpan manual
+              </button>
             </div>
           ) : (
             /* LIVE CAMERA VIEWFINDER */

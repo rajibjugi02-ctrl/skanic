@@ -352,6 +352,86 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
+function clampByte(v: number): number {
+  return v < 0 ? 0 : v > 255 ? 255 : v;
+}
+
+/**
+ * Applies color tone filters directly to pixel data so it works 100% reliably
+ * on iOS Safari, Android Chrome, in-app WebViews, and desktop browsers
+ * (avoiding CanvasRenderingContext2D.filter lack of support in mobile WebKit).
+ */
+function applyPixelFilterToCanvas(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  filterId: PhotoboxColorFilterId
+) {
+  if (filterId === "original") return;
+
+  const imageData = ctx.getImageData(0, 0, width, height);
+  const data = imageData.data;
+
+  for (let i = 0; i < data.length; i += 4) {
+    let r = data[i];
+    let g = data[i + 1];
+    let b = data[i + 2];
+
+    if (filterId === "bright") {
+      // Brightness 1.12, slight saturation boost 1.06
+      r *= 1.12;
+      g *= 1.12;
+      b *= 1.12;
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      r = lum + (r - lum) * 1.06;
+      g = lum + (g - lum) * 1.06;
+      b = lum + (b - lum) * 1.06;
+    } else if (filterId === "soft-warm") {
+      // Brightness 1.05, sepia 0.16, saturate 1.15
+      r *= 1.05;
+      g *= 1.05;
+      b *= 1.05;
+      const sr = r * 0.393 + g * 0.769 + b * 0.189;
+      const sg = r * 0.349 + g * 0.686 + b * 0.168;
+      const sb = r * 0.272 + g * 0.534 + b * 0.131;
+      r = r * 0.84 + sr * 0.16;
+      g = g * 0.84 + sg * 0.16;
+      b = b * 0.84 + sb * 0.16;
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      r = lum + (r - lum) * 1.15;
+      g = lum + (g - lum) * 1.15;
+      b = lum + (b - lum) * 1.15;
+    } else if (filterId === "vintage") {
+      // Sepia 0.28, contrast 1.08, brightness 0.96
+      r *= 0.96;
+      g *= 0.96;
+      b *= 0.96;
+      const sr = r * 0.393 + g * 0.769 + b * 0.189;
+      const sg = r * 0.349 + g * 0.686 + b * 0.168;
+      const sb = r * 0.272 + g * 0.534 + b * 0.131;
+      r = r * 0.72 + sr * 0.28;
+      g = g * 0.72 + sg * 0.28;
+      b = b * 0.72 + sb * 0.28;
+      r = (r - 128) * 1.08 + 128;
+      g = (g - 128) * 1.08 + 128;
+      b = (b - 128) * 1.08 + 128;
+    } else if (filterId === "bw") {
+      // Grayscale 1.0, contrast 1.12
+      const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+      const c = (gray - 128) * 1.12 + 128;
+      r = c;
+      g = c;
+      b = c;
+    }
+
+    data[i] = clampByte(r);
+    data[i + 1] = clampByte(g);
+    data[i + 2] = clampByte(b);
+  }
+
+  ctx.putImageData(imageData, 0, 0);
+}
+
 export interface RenderPhotoboxParams {
   photoDataUrls: string[];
   frameId: PhotoboxFrameId;
@@ -363,9 +443,9 @@ export interface RenderPhotoboxParams {
   desiredMajor?: MajorCode;
 }
 
-export async function renderPhotoboxDataUrl(
+async function buildPhotoboxCanvas(
   params: RenderPhotoboxParams
-): Promise<string> {
+): Promise<HTMLCanvasElement> {
   const {
     photoDataUrls,
     frameId,
@@ -381,9 +461,6 @@ export async function renderPhotoboxDataUrl(
   const layout = getLayoutSpec(count);
   const frame =
     PHOTOBOX_FRAMES.find((f) => f.id === frameId) ?? PHOTOBOX_FRAMES[0];
-  const filter =
-    PHOTOBOX_COLOR_FILTERS.find((f) => f.id === filterId) ??
-    PHOTOBOX_COLOR_FILTERS[0];
 
   const canvas = document.createElement("canvas");
   canvas.width = layout.width;
@@ -393,6 +470,7 @@ export async function renderPhotoboxDataUrl(
 
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
+  ctx.filter = "none";
 
   // 1. Frame Background Painting
   if (frameId === "sky-blue") {
@@ -473,18 +551,40 @@ export async function renderPhotoboxDataUrl(
     ctx.fillRect(slot.x, slot.y, slot.w, slot.h);
 
     if (img) {
-      ctx.filter = filter.cssFilter;
-      const scale = Math.max(
-        slot.w / img.naturalWidth,
-        slot.h / img.naturalHeight
-      );
-      const drawW = img.naturalWidth * scale;
-      const drawH = img.naturalHeight * scale;
-      const dx = slot.x + (slot.w - drawW) / 2;
-      const dy = slot.y + (slot.h - drawH) / 2;
-      ctx.drawImage(img, dx, dy, drawW, drawH);
+      // Draw photo to isolated offscreen canvas and apply universal pixel filter
+      const offCanvas = document.createElement("canvas");
+      offCanvas.width = Math.round(slot.w);
+      offCanvas.height = Math.round(slot.h);
+      const offCtx = offCanvas.getContext("2d");
+
+      if (offCtx) {
+        offCtx.imageSmoothingEnabled = true;
+        offCtx.imageSmoothingQuality = "high";
+        const scale = Math.max(
+          slot.w / img.naturalWidth,
+          slot.h / img.naturalHeight
+        );
+        const drawW = img.naturalWidth * scale;
+        const drawH = img.naturalHeight * scale;
+        const dx = (slot.w - drawW) / 2;
+        const dy = (slot.h - drawH) / 2;
+        offCtx.drawImage(img, dx, dy, drawW, drawH);
+
+        applyPixelFilterToCanvas(
+          offCtx,
+          offCanvas.width,
+          offCanvas.height,
+          filterId
+        );
+
+        ctx.filter = "none";
+        ctx.drawImage(offCanvas, slot.x, slot.y, slot.w, slot.h);
+      }
     }
     ctx.restore();
+
+    // Ensure filter is always reset before drawing frames, badges, or text
+    ctx.filter = "none";
 
     // Subtle outline around slot
     ctx.save();
@@ -607,5 +707,47 @@ export async function renderPhotoboxDataUrl(
     }
   }
 
-  return canvas.toDataURL("image/png");
+  return canvas;
+}
+
+export async function renderPhotoboxDataUrl(
+  params: RenderPhotoboxParams
+): Promise<string> {
+  const canvas = await buildPhotoboxCanvas(params);
+  return canvas.toDataURL("image/png", 1.0);
+}
+
+export async function renderPhotoboxBlob(
+  params: RenderPhotoboxParams
+): Promise<{ blob: Blob; dataUrl: string }> {
+  const canvas = await buildPhotoboxCanvas(params);
+  const dataUrl = canvas.toDataURL("image/png", 1.0);
+
+  const blob = await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob(
+      (b) => {
+        if (b) {
+          resolve(b);
+          return;
+        }
+        try {
+          const arr = dataUrl.split(",");
+          const mime = arr[0]?.match(/:(.*?);/)?.[1] || "image/png";
+          const bstr = atob(arr[1] || "");
+          let n = bstr.length;
+          const u8arr = new Uint8Array(n);
+          while (n--) {
+            u8arr[n] = bstr.charCodeAt(n);
+          }
+          resolve(new Blob([u8arr], { type: mime }));
+        } catch (err) {
+          reject(err);
+        }
+      },
+      "image/png",
+      1.0
+    );
+  });
+
+  return { blob, dataUrl };
 }
