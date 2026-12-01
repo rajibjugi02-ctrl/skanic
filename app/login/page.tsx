@@ -148,9 +148,6 @@ export default function LoginPage() {
           {/* Top Bar */}
           <div className="flex items-center justify-between gap-3">
             <SkanicLogo variant="light" />
-            <span className="text-xs font-medium tracking-wide text-blue-100">
-              Open House 2027
-            </span>
           </div>
 
           {/* Middle Copy */}
@@ -165,7 +162,7 @@ export default function LoginPage() {
             </h1>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-blue-50/90 sm:text-base">
               Jelajahi 5 program keahlian unggulan, fasilitas Teaching Factory,
-              dan buat foto Twibbon resmi SKANIC Open House 2027.
+              dan buat foto Twibbon resmi SKANIC2027.
             </p>
           </motion.div>
 
@@ -206,7 +203,7 @@ export default function LoginPage() {
             />
           </div>
           <h1 className="font-heading text-xl font-extrabold tracking-tight text-[#0F172A]">
-            SKANIC Open House 2027
+            SKANIC2027
           </h1>
           <p className="mt-1 text-xs text-[#64748B]">
             SMK Negeri 1 Ciomas &middot; Portal Pengunjung
@@ -227,7 +224,7 @@ export default function LoginPage() {
             <p className="mt-1 text-sm text-[#64748B]">
               {tab === "login"
                 ? "Gunakan akun Google atau email yang sudah terdaftar."
-                : "Buat akun baru untuk mengikuti rangkaian Open House 2027."}
+                : "Buat akun baru untuk mengikuti rangkaian SKANIC2027."}
             </p>
           </div>
 

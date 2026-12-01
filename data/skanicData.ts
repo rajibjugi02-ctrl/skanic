@@ -38,6 +38,7 @@ export interface ExtracurricularItem {
   description: string;
   schedule: string;
   focus: string;
+  image?: string;
   iconKey:
     | "paskibra"
     | "pramuka"
@@ -105,14 +106,14 @@ export const SCHOOL_PROFILE = {
   shortName: "SKANIC",
   npsn: "20254135",
   status: "Negeri — SMK Pusat Keunggulan (SMK PK)",
-  established: "2008",
+  established: "9 Mei 2007",
   accreditation: "A (Unggul)",
   studentOrgs: "OSIS & MPK",
   address:
     "Jl. Raya Laladon, Desa Laladon, Kec. Ciomas, Kab. Bogor, Jawa Barat",
   tagline: "SMK Pusat Keunggulan Berbasis Industri, Kreatif, dan Berkarakter",
   description:
-    "SMK Negeri 1 Ciomas (SKANIC) berdiri sejak tahun 2008 sebagai sekolah vokasi negeri berstatus SMK Pusat Keunggulan (SMK PK) di Kabupaten Bogor. Memadukan pembelajaran Teaching Factory (TEFA), kemitraan industri aktif, serta pembinaan karakter melalui organisasi siswa OSIS & MPK.",
+    "SMK Negeri 1 Ciomas (SKANIC) berdiri sejak 9 Mei 2007 sebagai sekolah vokasi negeri berstatus SMK Pusat Keunggulan (SMK PK) di Kabupaten Bogor. Memadukan pembelajaran Teaching Factory (TEFA), kemitraan industri aktif, serta pembinaan karakter melalui organisasi siswa OSIS & MPK.",
   vision:
     "Menjadi SMK Pusat Keunggulan yang menghasilkan lulusan kompeten, berakhlak mulia, adaptif terhadap teknologi industri, dan berdaya saing global.",
   missions: [
@@ -136,7 +137,7 @@ export const SCHOOL_STATS: SchoolStat[] = [
   },
   {
     label: "Berdiri Sejak",
-    value: "2008",
+    value: "9 Mei 2007",
     note: "Sekolah Vokasi Negeri Terpercaya",
   },
   {
@@ -160,7 +161,7 @@ export const EXTRACURRICULARS: ExtracurricularItem[] = [
     category: "Kepemimpinan",
     description:
       "Membentuk kedisiplinan, baris-berbaris, kepemimpinan, dan kesiapan bertugas pada upacara resmi sekolah maupun tingkat daerah.",
-    schedule: "Rabu & Sabtu",
+    schedule: "Selasa & Sabtu",
     focus: "Tata Upacara & LKBB Daerah",
     iconKey: "paskibra",
   },
@@ -170,8 +171,9 @@ export const EXTRACURRICULARS: ExtracurricularItem[] = [
     category: "Kepemimpinan",
     description:
       "Melatih kemandirian, kerja sama tim, kepramukaan, dan kepedulian sosial di lingkungan sekolah dan masyarakat.",
-    schedule: "Jumat Sore",
+    schedule: "Rabu & Sabtu",
     focus: "Kepemimpinan & Kemandirian",
+    image: "/assets/eskul/pramuka.jpg",
     iconKey: "pramuka",
   },
   {
@@ -180,8 +182,9 @@ export const EXTRACURRICULARS: ExtracurricularItem[] = [
     category: "Akademik & Sosial",
     description:
       "Wadah pembinaan rohani Islam, kajian keagamaan, akhlak mulia, dan kegiatan sosial keagamaan siswa SKANIC.",
-    schedule: "Jumat Siang",
+    schedule: "Sabtu",
     focus: "Kajian & Bakti Sosial",
+    image: "/assets/eskul/rohis.jpg",
     iconKey: "rohis",
   },
   {
@@ -202,6 +205,7 @@ export const EXTRACURRICULARS: ExtracurricularItem[] = [
       "Palang Merah Remaja yang membekali siswa keterampilan pertolongan pertama, kesehatan sekolah, dan aksi kemanusiaan.",
     schedule: "Selasa Sore",
     focus: "Pertolongan Pertama & Siaga",
+    image: "/assets/eskul/pmr.jpg",
     iconKey: "pmr",
   },
   {
@@ -212,6 +216,7 @@ export const EXTRACURRICULARS: ExtracurricularItem[] = [
       "Latihan rutin teknik dasar, strategi permainan tim bola voli, serta persiapan turnamen antarpelajar.",
     schedule: "Senin & Kamis",
     focus: "Turnamen Bola Voli Pelajar",
+    image: "/assets/eskul/voli.jpg",
     iconKey: "voli",
   },
   {
@@ -220,7 +225,7 @@ export const EXTRACURRICULARS: ExtracurricularItem[] = [
     category: "Olahraga",
     description:
       "Mengembangkan ketangkasan, koordinasi tim, dan sportivitas melalui latihan serta kompetisi bola basket pelajar.",
-    schedule: "Selasa & Jumat",
+    schedule: "Kamis & Sabtu",
     focus: "Kompetisi Basket Antarpelajar",
     iconKey: "basket",
   },
@@ -316,13 +321,13 @@ export const SCHOOL_ACHIEVEMENTS: AchievementItem[] = [
 
 export const SCHOOL_FAQS: FaqItem[] = [
   {
-    question: "Kapan jadwal pelaksanaan SKANIC Open House 2027?",
+    question: "Kapan jadwal pelaksanaan SKANIC2027?",
     answer:
-      "SKANIC Open House 2027 diselenggarakan menjelang masa pendaftaran peserta didik baru sebagai ajang pengenalan 5 program keahlian, tur lab/bengkel, dan konsultasi langsung bersama guru produktif.",
+      "SKANIC2027 diselenggarakan menjelang masa pendaftaran peserta didik baru sebagai ajang pengenalan 5 program keahlian, tur lab/bengkel, dan konsultasi langsung bersama guru produktif.",
   },
   {
     question:
-      "Apakah calon siswa SMP/MTs boleh mencoba fasilitas praktik saat Open House?",
+      "Apakah calon siswa SMP/MTs boleh mencoba fasilitas praktik saat SKANIC2027?",
     answer:
       "Ya, pengunjung dapat mengikuti sesi demo praktik terpandu di TEFA PPLG, Studio Animasi, Studio BCF, Bengkel TO, dan Bengkel TPFL.",
   },
@@ -496,155 +501,224 @@ export const MAJORS_DATA: MajorDetail[] = [
 export const INTEREST_QUIZ: QuizQuestion[] = [
   {
     id: 1,
-    question: "Aktivitas apa yang paling membuatmu bersemangat saat waktu luang?",
+    question:
+      "Sekolah akan mengadakan acara pentas seni besar. Jika kamu diminta memilih peran di balik layar tanpa harus tampil di panggung, peran mana yang paling membuatmu tertantang?",
     options: [
       {
         id: "q1-a",
-        label: "Membuat website, aplikasi mobile, atau mencoba logika gim",
-        weights: { PPLG: 3 },
+        label: "Membangun sistem tiket QR dan web jadwal acara real-time agar antrean tertib",
+        weights: { PPLG: 3, BCF: 1 },
       },
       {
         id: "q1-b",
-        label: "Menggambar ilustrasi digital, desain karakter, atau membuat model 3D",
-        weights: { Animasi: 3 },
+        label: "Merancang karakter maskot acara dan motion visual untuk layar panggung utama",
+        weights: { Animasi: 3, PPLG: 1 },
       },
       {
         id: "q1-c",
-        label: "Merekam video, mengedit film pendek, atau membuat konten siaran",
-        weights: { BCF: 3 },
+        label: "Mengatur multi-kamera siaran langsung, tata cahaya, dan rekaman dokumenter",
+        weights: { BCF: 3, Animasi: 1 },
       },
       {
         id: "q1-d",
-        label: "Membongkar-pasang mesin, motor, atau mengecek kelistrikan kendaraan",
-        weights: { TO: 3 },
+        label: "Memastikan genset, jalur kelistrikan cadangan, dan kendaraan logistik bekerja tanpa kendala",
+        weights: { TO: 3, TPFL: 1 },
       },
       {
         id: "q1-e",
-        label: "Merancang konstruksi, memotong material, dan merakit produk logam",
-        weights: { TPFL: 3 },
+        label: "Merancang dan merakit rangka struktur gerbang besi serta dudukan panggung yang kokoh",
+        weights: { TPFL: 3, TO: 1 },
       },
     ],
   },
   {
     id: 2,
-    question: "Proyek tugas sekolah seperti apa yang paling kamu nikmati?",
+    question:
+      "Ketika menemukan sesuatu yang rusak atau tidak berfungsi di rumah, apa reaksi spontan yang paling menggambarkan dirimu?",
     options: [
       {
         id: "q2-a",
-        label: "Membangun prototipe aplikasi atau gim edukasi interaktif",
-        weights: { PPLG: 3, Animasi: 1 },
+        label: "Mencari pola kesalahan sistemnya di aplikasi atau pengaturan perangkat hingga ketemu akar masalahnya",
+        weights: { PPLG: 3 },
       },
       {
         id: "q2-b",
-        label: "Membuat storyboard, komik, atau video gerak animasi",
+        label: "Memperhatikan proporsi bentuk dan tampilannya, lalu membayangkan bagaimana memperindah desainnya",
         weights: { Animasi: 3, BCF: 1 },
       },
       {
         id: "q2-c",
-        label: "Menjadi kameramen, sutradara, atau editor video dokumentasi acara",
+        label: "Mendokumentasikan prosesnya atau mencari tutorial video yang jelas untuk dipelajari langkah demi langkah",
         weights: { BCF: 3 },
       },
       {
         id: "q2-d",
-        label: "Mendiagnosa kerusakan mesin mekanis lalu memperbaikinya",
+        label: "Mengambil obeng atau kunci pas untuk membongkar, mengecek komponen mekanis, dan merakitnya kembali",
         weights: { TO: 3, TPFL: 1 },
       },
       {
         id: "q2-e",
-        label: "Mengukur bahan dengan presisi dan mengelas rangka agar kokoh",
+        label: "Mengukur bagian yang patah, menyiapkan material penguat, lalu menyambungnya agar kembali presisi",
         weights: { TPFL: 3, TO: 1 },
       },
     ],
   },
   {
     id: 3,
-    question: "Lingkungan kerja masa depan mana yang paling sesuai dengan dirimu?",
+    question:
+      "Dalam sebuah proyek kelompok berdurasi 2 minggu, kontribusi seperti apa yang membuatmu merasa paling puas di hari terakhir?",
     options: [
       {
         id: "q3-a",
-        label: "Perusahaan teknologi, startup digital, atau studio gim",
+        label: "Fitur aplikasi berjalan mulus tanpa bug saat diuji coba oleh pengguna langsung",
         weights: { PPLG: 3 },
       },
       {
         id: "q3-b",
-        label: "Studio animasi kreatif, rumah produksi CGI, atau agensi visual",
+        label: "Adegan visual bergerak halus dengan ekspresi karakter yang terasa hidup",
         weights: { Animasi: 3 },
       },
       {
         id: "q3-c",
-        label: "Stasiun TV, rumah produksi film, atau tim media broadcasting",
+        label: "Hasil video berpadu sempurna dengan audio jernih, ritme editing, dan pesan cerita yang kuat",
         weights: { BCF: 3 },
       },
       {
         id: "q3-d",
-        label: "Bengkel resmi otomotif modern atau industri perakitan kendaraan",
+        label: "Mesin yang tadinya bermasalah kembali menyala halus dengan performa optimal",
         weights: { TO: 3 },
       },
       {
         id: "q3-e",
-        label: "Industri fabrikasi logam, konstruksi baja, atau rekayasa teknik",
+        label: "Produk fisik berbahan logam selesai terakit rapi, simetris, dan lolos uji ketahanan beban",
         weights: { TPFL: 3 },
       },
     ],
   },
   {
     id: 4,
-    question: "Keahlian apa yang paling ingin kamu kuasai dalam 3 tahun ke depan?",
+    question:
+      "Jika kamu diberi anggaran penuh untuk mengisi satu sudut ruang kerja impianmu, peralatan apa yang paling utama kamu pilih?",
     options: [
       {
         id: "q4-a",
-        label: "Membangun aplikasi web/mobile dan gim dari nol hingga rilis",
+        label: "Monitor ganda beresolusi tajam, keyboard mekanikal, dan server mini untuk eksperimen software",
         weights: { PPLG: 3 },
       },
       {
         id: "q4-b",
-        label: "Menguasai animasi 2D/3D, desain karakter, dan storyboarding",
+        label: "Pen display grafis sensitif tekanan, workstation render cepat, dan koleksi buku referensi seni",
         weights: { Animasi: 3 },
       },
       {
         id: "q4-c",
-        label: "Mengoperasikan kamera cinema, tata cahaya studio, dan editing audio-visual",
+        label: "Kamera mirrorless lensa prime, mikrofon kondensor, lampu studio, dan panel audio",
         weights: { BCF: 3 },
       },
       {
         id: "q4-d",
-        label: "Mendiagnosa kelistrikan & sistem injeksi mesin kendaraan modern",
+        label: "Toolbox lengkap kunci momen, scanner diagnostik elektronik, dan alat ukur kelistrikan presisi",
         weights: { TO: 3 },
       },
       {
         id: "q4-e",
-        label: "Menguasai teknik pengelasan dan fabrikasi logam standar industri",
+        label: "Mesin las inverter presisi, gerinda, jangka sorong digital, dan perlengkapan safety K3 lengkap",
         weights: { TPFL: 3 },
       },
     ],
   },
   {
     id: 5,
-    question: "Saat menghadapi masalah teknis, bagaimana caramu menyelesaikannya?",
+    question:
+      "Saat deadline sudah dekat dan muncul kendala mendadak di tengah pengerjaan, pendekatan mana yang paling alami kamu lakukan?",
     options: [
       {
         id: "q5-a",
-        label: "Menelusuri alur logika kode langkah demi langkah hingga tuntas",
+        label: "Memecah masalah besar menjadi bagian logika kecil lalu mengujinya satu per satu secara sistematis",
         weights: { PPLG: 3 },
       },
       {
         id: "q5-b",
-        label: "Menyempurnakan detail visual dan gerakan agar cerita lebih hidup",
-        weights: { Animasi: 2, BCF: 1 },
+        label: "Menyederhanakan detail aset visual agar tetap estetik dan selesai tepat waktu",
+        weights: { Animasi: 3, BCF: 1 },
       },
       {
         id: "q5-c",
-        label: "Menyesuaikan sudut kamera, pencahayaan, dan alur editing",
-        weights: { BCF: 3 },
+        label: "Mengubah rencana sudut pengambilan gambar atau transisi editing agar alur cerita tetap terjaga",
+        weights: { BCF: 3, Animasi: 1 },
       },
       {
         id: "q5-d",
-        label: "Memeriksa komponen mesin dan kelistrikan secara sistematis",
+        label: "Mengecek alur kerja mesin dari sumber tenaga hingga komponen penggerak dengan checklist",
         weights: { TO: 3 },
       },
       {
         id: "q5-e",
-        label: "Menguji ketepatan ukuran, potongan, dan kekuatan sambungan las",
+        label: "Memastikan ulang ukuran, sudut potongan, dan kekuatan sambungan sesuai gambar kerja teknik",
+        weights: { TPFL: 3 },
+      },
+    ],
+  },
+  {
+    id: 6,
+    question:
+      "Jenis tantangan harian seperti apa yang tidak akan membuatmu cepat bosan jika dilakukan terus-menerus?",
+    options: [
+      {
+        id: "q6-a",
+        label: "Memecahkan teka-teki logika dan mempelajari teknologi bahasa pemrograman baru",
+        weights: { PPLG: 3 },
+      },
+      {
+        id: "q6-b",
+        label: "Mengeksplorasi gaya ilustrasi, komposisi warna, dan gerakan karakter yang unik",
+        weights: { Animasi: 3 },
+      },
+      {
+        id: "q6-c",
+        label: "Mencari sudut pandang bercerita yang menyentuh emosi penonton lewat visual dan suara",
+        weights: { BCF: 3 },
+      },
+      {
+        id: "q6-d",
+        label: "Menganalisis gejala kerusakan mesin dan merawat sistem kendaraan modern",
+        weights: { TO: 3 },
+      },
+      {
+        id: "q6-e",
+        label: "Mengubah lembaran dan pipa logam mentah menjadi konstruksi fungsional yang presisi",
+        weights: { TPFL: 3 },
+      },
+    ],
+  },
+  {
+    id: 7,
+    question:
+      "Bayangkan 5 tahun lagi kamu diwawancarai tentang karya terbaikmu. Kalimat mana yang paling ingin kamu ucapkan?",
+    options: [
+      {
+        id: "q7-a",
+        label: "Aplikasi yang saya bangun kini dipakai ribuan orang untuk mempermudah aktivitas harian.",
+        weights: { PPLG: 3 },
+      },
+      {
+        id: "q7-b",
+        label: "Film animasi dan aset 3D buatan tim kami berhasil tayang di festival kreatif internasional.",
+        weights: { Animasi: 3 },
+      },
+      {
+        id: "q7-c",
+        label: "Program dokumenter dan produksi video yang saya arahkan menginspirasi banyak penonton.",
+        weights: { BCF: 3 },
+      },
+      {
+        id: "q7-d",
+        label: "Saya dipercaya menangani sistem mesin dan kelistrikan kendaraan berteknologi tinggi.",
+        weights: { TO: 3 },
+      },
+      {
+        id: "q7-e",
+        label: "Konstruksi fabrikasi logam hasil rancangan tim kami berdiri kokoh di proyek industri nasional.",
         weights: { TPFL: 3 },
       },
     ],

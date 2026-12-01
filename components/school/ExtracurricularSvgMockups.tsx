@@ -9,6 +9,7 @@ export function PaskibraSvg() {
   return (
     <svg
       viewBox="0 0 320 140"
+      preserveAspectRatio="xMidYMid slice"
       className="h-full w-full"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -87,6 +88,7 @@ export function PramukaSvg() {
   return (
     <svg
       viewBox="0 0 320 140"
+      preserveAspectRatio="xMidYMid slice"
       className="h-full w-full"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -162,6 +164,7 @@ export function RohisSvg() {
   return (
     <svg
       viewBox="0 0 320 140"
+      preserveAspectRatio="xMidYMid slice"
       className="h-full w-full"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -239,6 +242,7 @@ export function EnglishClubSvg() {
   return (
     <svg
       viewBox="0 0 320 140"
+      preserveAspectRatio="xMidYMid slice"
       className="h-full w-full"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -297,6 +301,7 @@ export function PmrSvg() {
   return (
     <svg
       viewBox="0 0 320 140"
+      preserveAspectRatio="xMidYMid slice"
       className="h-full w-full"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -366,6 +371,7 @@ export function VoliSvg() {
   return (
     <svg
       viewBox="0 0 320 140"
+      preserveAspectRatio="xMidYMid slice"
       className="h-full w-full"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -458,6 +464,7 @@ export function BasketSvg() {
   return (
     <svg
       viewBox="0 0 320 140"
+      preserveAspectRatio="xMidYMid slice"
       className="h-full w-full"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -519,6 +526,7 @@ export function FutsalSvg() {
   return (
     <svg
       viewBox="0 0 320 140"
+      preserveAspectRatio="xMidYMid slice"
       className="h-full w-full"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

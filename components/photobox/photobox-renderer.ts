@@ -11,14 +11,19 @@ export type PhotoboxFrameId =
   | "emerald-teal"
   | "warm-khaki"
   | "tech-grid"
-  | "midnight-studio";
+  | "midnight-studio"
+  | "pastel-blush"
+  | "mint-gingham"
+  | "lavender-pop";
 
 export type PhotoboxColorFilterId =
   | "original"
   | "bright"
   | "soft-warm"
+  | "cool-mint"
   | "vintage"
-  | "bw";
+  | "bw"
+  | "pastel-glow";
 
 export type PhotoboxStickerId =
   | "logo"
@@ -112,6 +117,42 @@ export const PHOTOBOX_FRAMES: {
     accent: "#38BDF8",
     badgeBg: "#1E293B",
   },
+  {
+    id: "pastel-blush",
+    label: "Pastel Cream Dot",
+    description: "Krem lembut dengan pola polkadot tipis yang manis & bersih",
+    bg: "#FFF8F1",
+    border: "#FED7AA",
+    slotBg: "#FFEDD5",
+    titleColor: "#7C2D12",
+    subColor: "#C2410C",
+    accent: "#EA580C",
+    badgeBg: "#FFFFFF",
+  },
+  {
+    id: "mint-gingham",
+    label: "Mint Gingham",
+    description: "Pola kotak-kotak pastel mint yang segar dan playful",
+    bg: "#ECFDF5",
+    border: "#A7F3D0",
+    slotBg: "#D1FAE5",
+    titleColor: "#064E3B",
+    subColor: "#059669",
+    accent: "#10B981",
+    badgeBg: "#FFFFFF",
+  },
+  {
+    id: "lavender-pop",
+    label: "Lavender Pop",
+    description: "Ungu pastel lembut dengan bingkai sudut geometris minimalis",
+    bg: "#F5F3FF",
+    border: "#DDD6FE",
+    slotBg: "#EDE9FE",
+    titleColor: "#4C1D95",
+    subColor: "#6D28D9",
+    accent: "#7C3AED",
+    badgeBg: "#FFFFFF",
+  },
 ];
 
 export const PHOTOBOX_COLOR_FILTERS: {
@@ -122,23 +163,33 @@ export const PHOTOBOX_COLOR_FILTERS: {
   { id: "original", label: "Original", cssFilter: "none" },
   {
     id: "bright",
-    label: "Cerah",
-    cssFilter: "brightness(1.12) saturate(1.06)",
+    label: "Soft Daylight",
+    cssFilter: "brightness(1.1) saturate(1.06)",
   },
   {
     id: "soft-warm",
-    label: "Soft Warm",
-    cssFilter: "sepia(0.16) saturate(1.15) brightness(1.05)",
+    label: "Warm Honey",
+    cssFilter: "sepia(0.16) saturate(1.18) brightness(1.05)",
+  },
+  {
+    id: "cool-mint",
+    label: "Cool Mint",
+    cssFilter: "hue-rotate(-8deg) saturate(1.08) brightness(1.05)",
   },
   {
     id: "vintage",
-    label: "Film Vintage",
+    label: "Vintage Film",
     cssFilter: "sepia(0.28) contrast(1.08) brightness(0.96)",
   },
   {
     id: "bw",
-    label: "B&W",
-    cssFilter: "grayscale(1) contrast(1.12)",
+    label: "Crisp Mono",
+    cssFilter: "grayscale(1) contrast(1.14)",
+  },
+  {
+    id: "pastel-glow",
+    label: "Pastel Glow",
+    cssFilter: "brightness(1.12) contrast(0.94) saturate(1.16)",
   },
 ];
 
@@ -148,15 +199,15 @@ export const PHOTOBOX_STICKERS: {
 }[] = [
   { id: "logo", label: "Logo SKANIC" },
   { id: "smk-pk", label: "Badge SMK PK" },
-  { id: "skanic-27", label: "SKANIC 27" },
+  { id: "skanic-27", label: "SKANIC2027" },
   { id: "major-badge", label: "Badge Jurusan" },
   { id: "sparkle", label: "Sparkle Vektor" },
   { id: "date-ribbon", label: "Pita 2027" },
 ];
 
 export const FOOTER_TEXT_PRESETS = [
-  "Selamat Datang di SKANIC",
-  "SKANIC Open House 2027 — Siap Berkarya",
+  "Selamat Datang di SKANIC2027",
+  "SKANIC2027 — Siap Berkarya",
   "Calon Siswa SMKN 1 Ciomas 2027",
   "SMK Bisa, SMK Hebat, SKANIC Juara",
 ];
@@ -416,12 +467,33 @@ function applyPixelFilterToCanvas(
       g = (g - 128) * 1.08 + 128;
       b = (b - 128) * 1.08 + 128;
     } else if (filterId === "bw") {
-      // Grayscale 1.0, contrast 1.12
+      // Grayscale 1.0, contrast 1.14
       const gray = 0.299 * r + 0.587 * g + 0.114 * b;
-      const c = (gray - 128) * 1.12 + 128;
+      const c = (gray - 128) * 1.14 + 128;
       r = c;
       g = c;
       b = c;
+    } else if (filterId === "cool-mint") {
+      // Cool airy tint: slight cyan-mint lift & brightness 1.05
+      r *= 0.98;
+      g *= 1.06;
+      b *= 1.08;
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      r = lum + (r - lum) * 1.08;
+      g = lum + (g - lum) * 1.08;
+      b = lum + (b - lum) * 1.08;
+    } else if (filterId === "pastel-glow") {
+      // Soft lifted shadows, gentle contrast 0.94, saturate 1.16
+      r = r * 1.12 + 8;
+      g = g * 1.12 + 6;
+      b = b * 1.12 + 10;
+      r = (r - 128) * 0.94 + 128;
+      g = (g - 128) * 0.94 + 128;
+      b = (b - 128) * 0.94 + 128;
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      r = lum + (r - lum) * 1.16;
+      g = lum + (g - lum) * 1.16;
+      b = lum + (b - lum) * 1.16;
     }
 
     data[i] = clampByte(r);
@@ -524,6 +596,45 @@ async function buildPhotoboxCanvas(
     grad.addColorStop(1, "#065F46");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, layout.width, layout.height);
+  } else if (frameId === "pastel-blush") {
+    ctx.fillStyle = frame.bg;
+    ctx.fillRect(0, 0, layout.width, layout.height);
+    ctx.save();
+    ctx.fillStyle = "rgba(234, 88, 12, 0.11)";
+    const spacing = 52;
+    for (let y = 26; y < layout.height; y += spacing) {
+      const offset = (Math.floor(y / spacing) % 2) * (spacing / 2);
+      for (let x = 26 + offset; x < layout.width; x += spacing) {
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  } else if (frameId === "mint-gingham") {
+    ctx.fillStyle = frame.bg;
+    ctx.fillRect(0, 0, layout.width, layout.height);
+    ctx.save();
+    const cell = 44;
+    ctx.fillStyle = "rgba(16, 185, 129, 0.08)";
+    for (let x = 0; x < layout.width; x += cell * 2) {
+      ctx.fillRect(x, 0, cell, layout.height);
+    }
+    for (let y = 0; y < layout.height; y += cell * 2) {
+      ctx.fillRect(0, y, layout.width, cell);
+    }
+    ctx.restore();
+  } else if (frameId === "lavender-pop") {
+    const grad = ctx.createLinearGradient(0, 0, layout.width, layout.height);
+    grad.addColorStop(0, "#F5F3FF");
+    grad.addColorStop(1, "#EDE9FE");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, layout.width, layout.height);
+    ctx.save();
+    ctx.strokeStyle = "rgba(124, 58, 237, 0.25)";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(24, 24, layout.width - 48, layout.height - 48);
+    ctx.restore();
   } else {
     ctx.fillStyle = frame.bg;
     ctx.fillRect(0, 0, layout.width, layout.height);
@@ -534,7 +645,7 @@ async function buildPhotoboxCanvas(
   ctx.font = "700 24px 'Plus Jakarta Sans', Inter, sans-serif";
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText("SMKN 1 CIOMAS  |  PHOTOBOX 2027", 64, 58);
+  ctx.fillText("SMKN 1 CIOMAS  |  SKANIC2027", 64, 58);
 
   // 3. Load & Draw Photo Slots
   const loadedPhotos = await Promise.all(
@@ -607,7 +718,7 @@ async function buildPhotoboxCanvas(
   ctx.fillStyle = frame.subColor;
   ctx.font = "600 22px Inter, sans-serif";
   const subText = visitorName
-    ? `${visitorName}  •  SMKN 1 Ciomas Open House 2027`
+    ? `${visitorName}  •  SMKN 1 Ciomas SKANIC2027`
     : "SMK Pusat Keunggulan  •  PPLG • Animasi • BCF • TO • TPFL";
   ctx.fillText(subText, 64, layout.footerY + 46, layout.width - 128);
 
@@ -692,14 +803,15 @@ async function buildPhotoboxCanvas(
           "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString);
         const accImg = await loadImage(dataUri);
 
+        const rotationDeg =
+          typeof acc.rotation === "number" ? acc.rotation : 0;
+
         ctx.save();
-        ctx.drawImage(
-          accImg,
-          posX - drawW / 2,
-          posY - drawH / 2,
-          drawW,
-          drawH
-        );
+        ctx.translate(posX, posY);
+        if (rotationDeg !== 0) {
+          ctx.rotate((rotationDeg * Math.PI) / 180);
+        }
+        ctx.drawImage(accImg, -drawW / 2, -drawH / 2, drawW, drawH);
         ctx.restore();
       } catch (err) {
         console.error("Failed to render accessory on canvas:", acc.type, err);

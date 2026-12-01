@@ -22,11 +22,11 @@ const cardMotion = {
 };
 
 const MAJOR_CHIPS = [
-  { code: "PPLG", color: "bg-blue-50 text-[#2563EB] border-blue-200", x: -6, y: -4, rotate: -4 },
-  { code: "Animasi", color: "bg-violet-50 text-violet-700 border-violet-200", x: 4, y: -6, rotate: 3 },
-  { code: "BCF", color: "bg-rose-50 text-rose-700 border-rose-200", x: -4, y: 2, rotate: -2 },
-  { code: "TO", color: "bg-emerald-50 text-emerald-700 border-emerald-200", x: 6, y: 4, rotate: 4 },
-  { code: "TPFL", color: "bg-amber-50 text-amber-700 border-amber-200", x: 0, y: 6, rotate: -3 },
+  { code: "PPLG", color: "bg-slate-100 text-[#1E293B] border-slate-300", x: -4, y: -3, rotate: -3 },
+  { code: "Animasi", color: "bg-[#EFF6FF] text-[#1E3A8A] border-blue-200", x: 3, y: -4, rotate: 2 },
+  { code: "BCF", color: "bg-[#ECFDF5] text-[#059669] border-emerald-200", x: -3, y: 2, rotate: -2 },
+  { code: "TO", color: "bg-[#FFF1F2] text-[#BE123C] border-rose-200", x: 4, y: 3, rotate: 3 },
+  { code: "TPFL", color: "bg-[#FFFBEB] text-[#D97706] border-amber-200", x: 0, y: 4, rotate: -2 },
 ];
 
 const ESKUL_CHIPS = [
@@ -56,7 +56,7 @@ export function BentoDashboard() {
             Halo, {userName}
           </h1>
           <p className="text-xs text-blue-50/95 sm:text-sm">
-            Pilih menu di bawah untuk menjelajahi SMKN 1 Ciomas Open House 2027.
+            Pilih menu di bawah untuk menjelajahi portal SKANIC2027 SMKN 1 Ciomas.
           </p>
         </div>
 
@@ -71,7 +71,7 @@ export function BentoDashboard() {
 
       {/* Bento Grid */}
       <section
-        aria-label="Menu Utama SKANIC Open House 2027"
+        aria-label="Menu Utama SKANIC2027"
         className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6"
       >
         {/* Row 1 Left: Informasi Sekolah (Wide) */}
@@ -80,36 +80,47 @@ export function BentoDashboard() {
           initial="initial"
           animate="animate"
           transition={{ duration: 0.35, delay: 0.05 }}
-          whileHover={{ y: -4 }}
+          whileHover="cardHover"
           className="md:col-span-2"
         >
           <Link
             href="/informasi-sekolah"
-            className="group relative flex h-full flex-col justify-between overflow-visible rounded-3xl border border-white/80 bg-white p-6 shadow-[0_20px_45px_-15px_rgba(15,23,42,0.2)] transition-shadow duration-200 hover:shadow-[0_25px_55px_-15px_rgba(15,23,42,0.28)] sm:p-7"
+            className="group relative flex h-full flex-col justify-center overflow-visible rounded-3xl border border-white/80 bg-white p-6 shadow-[0_20px_45px_-15px_rgba(15,23,42,0.2)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_25px_55px_-15px_rgba(15,23,42,0.28)] sm:p-7"
           >
-            <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:items-stretch sm:justify-between">
-              <div className="flex flex-1 flex-col justify-between">
+            <div className="relative flex flex-col-reverse items-center gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-1 flex-col justify-center sm:pr-48 md:pr-56">
                 <div>
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[#2563EB]">
-                    <GraduationCap className="h-6 w-6" />
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#2563EB]">
+                    <GraduationCap className="h-5 w-5" />
                   </div>
-                  <h2 className="mt-4 font-heading text-xl font-extrabold text-[#0F172A] sm:text-2xl">
+                  <h2 className="mt-3.5 font-heading text-xl font-extrabold text-[#0F172A] sm:text-2xl">
                     Informasi Sekolah
                   </h2>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-[#64748B]">
+                  <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#64748B]">
                     Profil SMK Negeri 1 Ciomas (SMK PK), visi-misi, OSIS & MPK, fasilitas lab, serta prestasi siswa tingkat nasional.
                   </p>
                 </div>
 
-                <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#2563EB] transition-transform duration-200 group-hover:translate-x-1">
+                <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#2563EB] transition-transform duration-200 group-hover:translate-x-1">
                   <span>Jelajahi Profil Sekolah</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </div>
               </div>
 
-              <div className="relative flex shrink-0 items-end justify-center sm:-mr-3 sm:-mt-10 sm:-mb-6">
+              <motion.div
+                variants={{
+                  cardHover: {
+                    y: -8,
+                    scale: 1.04,
+                    rotate: 1.2,
+                    transition: { type: "spring", stiffness: 240, damping: 18 },
+                  },
+                }}
+                style={{ transformOrigin: "bottom center" }}
+                className="relative flex shrink-0 items-end justify-center sm:pointer-events-auto sm:absolute sm:-bottom-5 sm:right-2 md:right-4"
+              >
                 <TeacherMascot variant="female" size="xl" enableParallax />
-              </div>
+              </motion.div>
             </div>
           </Link>
         </motion.div>
@@ -137,10 +148,10 @@ export function BentoDashboard() {
                 </span>
               </div>
 
-              <div className="mt-3 flex items-center justify-center">
+              <div className="mt-2 flex items-center justify-center">
                 <TeacherMascot
                   variant="male"
-                  size="md"
+                  size="sm"
                   imageClassName="opacity-95"
                 />
               </div>

@@ -8,7 +8,7 @@ export default function TwibbonPage() {
       <PageHeroBanner
         badge="Photobox Studio 4K (2160x2700)"
         badgeIcon={<Camera className="h-3.5 w-3.5" />}
-        title="Twibbon SKANIC Open House 2027"
+        title="Twibbon SKANIC2027"
         description="Gunakan kamera photobox dengan timer hitung mundur atau unggah foto dari galeri, posisikan langsung di stage, lalu unduh dalam kualitas 4K yang tajam."
       />
       <PhotoboxStudio />

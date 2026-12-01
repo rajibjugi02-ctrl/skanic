@@ -1,0 +1,23 @@
+[
+  {
+    "id": "demo-student-01",
+    "email": "siswa@skanic.sch.id",
+    "name": "Calon Siswa SKANIC",
+    "passwordHash": "48be039f5e332eba87fb55631caa8071e272b5a15b730851d70d3bc0b2c425cb",
+    "provider": "credentials",
+    "onboardingCompleted": false
+  },
+  {
+    "id": "70acaddc-d740-400b-9951-661363396324",
+    "email": "sakaramanisa@gmail.com",
+    "name": "manisa sakara",
+    "provider": "google",
+    "onboardingCompleted": true,
+    "profile": {
+      "fullName": "manisa sakara",
+      "schoolOrigin": "SMPN 2 Dramaga",
+      "desiredMajor": "PPLG",
+      "domicile": "Laladon, bogor"
+    }
+  }
+]

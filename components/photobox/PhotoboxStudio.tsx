@@ -15,6 +15,7 @@ import {
   Palette,
   Plus,
   RotateCcw,
+  RotateCw,
   Sliders,
   Sparkles,
   SwitchCamera,
@@ -82,6 +83,7 @@ export function PhotoboxStudio() {
       x: 24,
       y: 72,
       scale: 0.9,
+      rotation: 0,
     },
     {
       instanceId: "initial-bubble",
@@ -89,6 +91,7 @@ export function PhotoboxStudio() {
       x: 75,
       y: 20,
       scale: 0.9,
+      rotation: -4,
     },
   ]);
   const [selectedAccessoryId, setSelectedAccessoryId] = useState<string | null>(
@@ -353,11 +356,12 @@ export function PhotoboxStudio() {
       type,
       x: 35 + offsetSeed,
       y: 40 + offsetSeed,
-      scale: 1.0,
+      scale: 0.95,
+      rotation: 0,
     };
     setPlacedAccessories((prev) => [...prev, newAccessory]);
     setSelectedAccessoryId(newId);
-    showToast("Stiker ditambahkan. Geser & ubah ukuran stiker di foto.");
+    showToast("Stiker ditambahkan. Geser, ubah ukuran, atau putar di foto.");
   };
 
   const handleRemoveAccessory = (instanceId: string) => {
@@ -382,6 +386,21 @@ export function PhotoboxStudio() {
     const target = placedAccessories.find((a) => a.instanceId === instanceId);
     if (!target) return;
     handleSetScale(instanceId, target.scale + delta);
+  };
+
+  const handleSetRotation = (instanceId: string, nextDeg: number) => {
+    const clamped = Math.max(-180, Math.min(180, Math.round(nextDeg)));
+    setPlacedAccessories((prev) =>
+      prev.map((a) =>
+        a.instanceId === instanceId ? { ...a, rotation: clamped } : a
+      )
+    );
+  };
+
+  const handleStepRotation = (instanceId: string, delta: number) => {
+    const target = placedAccessories.find((a) => a.instanceId === instanceId);
+    if (!target) return;
+    handleSetRotation(instanceId, (target.rotation ?? 0) + delta);
   };
 
   const handleUpdatePosition = (instanceId: string, x: number, y: number) => {
@@ -661,7 +680,7 @@ export function PhotoboxStudio() {
 
               <div>
                 <h2 className="font-heading text-sm font-bold text-[#0F172A]">
-                  Pilih Tema Frame Background (6 Pilihan)
+                  Pilih Tema Frame Background ({PHOTOBOX_FRAMES.length} Pilihan)
                 </h2>
                 <div className="no-scrollbar mt-2.5 flex flex-nowrap gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0">
                   {PHOTOBOX_FRAMES.map((frame) => {
@@ -858,6 +877,57 @@ export function PhotoboxStudio() {
                       {selectedAccessory.scale.toFixed(1)}x
                     </span>
                   </div>
+
+                  {/* Kontrol Rotasi Stiker */}
+                  <div className="flex items-center gap-2 pt-1 border-t border-blue-200/70">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleStepRotation(selectedAccessory.instanceId, -15)
+                      }
+                      className="flex h-8 w-8 items-center justify-center rounded-xl border border-blue-200 bg-white font-bold text-blue-700 hover:bg-blue-100 active:scale-95 shadow-2xs"
+                      title="Putar Kiri 15°"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                    </button>
+
+                    <input
+                      type="range"
+                      min="-180"
+                      max="180"
+                      step="5"
+                      value={selectedAccessory.rotation ?? 0}
+                      onChange={(e) =>
+                        handleSetRotation(
+                          selectedAccessory.instanceId,
+                          parseInt(e.target.value, 10)
+                        )
+                      }
+                      className="h-2 flex-1 accent-[#2563EB] cursor-pointer"
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleStepRotation(selectedAccessory.instanceId, 15)
+                      }
+                      className="flex h-8 w-8 items-center justify-center rounded-xl border border-blue-200 bg-white font-bold text-blue-700 hover:bg-blue-100 active:scale-95 shadow-2xs"
+                      title="Putar Kanan 15°"
+                    >
+                      <RotateCw className="h-3.5 w-3.5" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleSetRotation(selectedAccessory.instanceId, 0)
+                      }
+                      className="w-12 text-right font-mono text-xs font-bold text-[#2563EB] hover:underline"
+                      title="Reset Rotasi"
+                    >
+                      {selectedAccessory.rotation ?? 0}°
+                    </button>
+                  </div>
                 </div>
               )}
 
@@ -982,7 +1052,7 @@ export function PhotoboxStudio() {
                   <Sliders className="h-4 w-4 text-[#2563EB]" />
                   <span>Tone Warna Foto</span>
                 </h2>
-                <div className="no-scrollbar mt-2.5 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0">
+                <div className="mt-2.5 flex flex-wrap gap-2">
                   {PHOTOBOX_COLOR_FILTERS.map((f) => {
                     const active = f.id === filterId;
                     return (
@@ -993,7 +1063,7 @@ export function PhotoboxStudio() {
                           setFilterId(f.id);
                           showToast(`Filter "${f.label}" diterapkan.`);
                         }}
-                        className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all sm:px-2 ${
+                        className={`min-h-[40px] whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all ${
                           active
                             ? "border-[#2563EB] bg-blue-50 text-[#2563EB]"
                             : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-slate-300"
@@ -1065,7 +1135,7 @@ export function PhotoboxStudio() {
                         top: `${acc.y}%`,
                         width: `${widthPct}%`,
                         aspectRatio: `${1 / meta.aspectRatio}`,
-                        transform: "translate(-50%, -50%)",
+                        transform: `translate(-50%, -50%) rotate(${acc.rotation ?? 0}deg)`,
                         touchAction: "none",
                         cursor: isSelected ? "grabbing" : "grab",
                       }}
@@ -1086,7 +1156,7 @@ export function PhotoboxStudio() {
                       {isSelected && (
                         <div
                           onPointerDown={(e) => e.stopPropagation()}
-                          className="absolute -top-9 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full bg-slate-900/95 px-2 py-0.5 text-white shadow-lg backdrop-blur-xs z-50 text-[10px] font-bold"
+                          className="absolute -top-9 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full bg-slate-900/95 px-2 py-0.5 text-white shadow-lg backdrop-blur-xs z-50 text-[10px] font-bold whitespace-nowrap"
                         >
                           <button
                             type="button"
@@ -1096,7 +1166,7 @@ export function PhotoboxStudio() {
                           >
                             <Minus className="h-2.5 w-2.5" />
                           </button>
-                          <span className="px-1 text-blue-300 font-mono">
+                          <span className="px-0.5 text-blue-300 font-mono">
                             {acc.scale.toFixed(1)}x
                           </span>
                           <button
@@ -1106,6 +1176,23 @@ export function PhotoboxStudio() {
                             title="Perbesar"
                           >
                             <Plus className="h-2.5 w-2.5" />
+                          </button>
+                          <div className="h-3 w-px bg-white/20 mx-0.5" />
+                          <button
+                            type="button"
+                            onClick={() => handleStepRotation(acc.instanceId, -15)}
+                            className="h-5 w-5 flex items-center justify-center rounded-full hover:bg-white/20 active:scale-90"
+                            title="Putar Kiri"
+                          >
+                            <RotateCcw className="h-2.5 w-2.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleStepRotation(acc.instanceId, 15)}
+                            className="h-5 w-5 flex items-center justify-center rounded-full hover:bg-white/20 active:scale-90"
+                            title="Putar Kanan"
+                          >
+                            <RotateCw className="h-2.5 w-2.5" />
                           </button>
                           <div className="h-3 w-px bg-white/20 mx-0.5" />
                           <button

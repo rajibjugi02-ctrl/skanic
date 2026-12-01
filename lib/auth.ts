@@ -36,7 +36,7 @@ const providers = [
           existing ??
           createUser({
             email: devEmail,
-            name: "Pengunjung Open House",
+            name: "Pengunjung SKANIC2027",
             provider: "google",
           });
 
@@ -109,6 +109,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const stored = user.email ? findUserByEmail(user.email) : undefined;
         token.onboardingCompleted = stored?.onboardingCompleted ?? user.onboardingCompleted ?? false;
         token.profile = stored?.profile ?? user.profile;
+      } else if (token.email && !token.onboardingCompleted) {
+        const stored = findUserByEmail(token.email as string);
+        if (stored?.onboardingCompleted && stored.profile) {
+          token.onboardingCompleted = true;
+          token.profile = stored.profile;
+          token.name = stored.profile.fullName || token.name;
+        }
       }
 
       if (trigger === "update" && session) {

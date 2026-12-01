@@ -119,7 +119,7 @@ export function SiteHeader({
                 className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-700"
               >
                 <UserPen className="h-4 w-4 text-slate-400" />
-                <span>Edit Biodata</span>
+                <span>Edit Profil / Ubah Biodata</span>
               </Link>
               <button
                 type="button"

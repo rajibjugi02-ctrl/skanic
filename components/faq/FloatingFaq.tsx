@@ -45,7 +45,7 @@ export function FloatingFaq() {
                       Tanya Jawab (FAQ)
                     </h2>
                     <p className="text-[11px] text-slate-500">
-                      Informasi umum SKANIC Open House 2027
+                      Informasi umum SKANIC2027
                     </p>
                   </div>
                 </div>

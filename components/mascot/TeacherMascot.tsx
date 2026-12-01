@@ -97,16 +97,16 @@ function MascotCharacter({
       : "Guru Laki-laki SMKN 1 Ciomas";
 
   // Slightly different timings so female & male mascots breathe independently
-  const duration = role === "female" ? 3.7 : 4.1;
+  const duration = role === "female" ? 3.6 : 4.0;
   const delay = role === "female" ? 0 : 0.6;
 
   return (
     <div className="relative flex flex-col items-center select-none">
       <motion.div
         animate={{
-          y: [0, -8, 0],
-          rotate: [-1.5, 1.5, -1.5],
-          scale: [1, 1.018, 1],
+          y: [0, -7, 0],
+          rotate: [-1.2, 1.4, -1.2],
+          scale: [1, 1.02, 1],
         }}
         transition={{
           duration,
@@ -115,11 +115,12 @@ function MascotCharacter({
           delay,
         }}
         whileHover={{
-          scale: 1.06,
+          scale: 1.05,
           y: -10,
-          rotate: 2,
-          transition: { type: "spring", stiffness: 220, damping: 16 },
+          rotate: 1.5,
+          transition: { type: "spring", stiffness: 240, damping: 18 },
         }}
+        whileTap={{ scale: 0.98 }}
         style={{ transformOrigin: "bottom center" }}
         className="relative z-10 will-change-transform"
       >
@@ -152,7 +153,7 @@ function MascotCharacter({
           ease: "easeInOut",
           delay,
         }}
-        className="-mt-2 h-3 w-20 rounded-full bg-slate-900 blur-[5px] will-change-transform sm:w-24"
+        className="-mt-2.5 h-3.5 w-24 rounded-full bg-slate-900 blur-[6px] will-change-transform sm:w-28"
       />
     </div>
   );
@@ -181,7 +182,7 @@ export function TeacherMascot({
       : size === "lg"
       ? "h-44 w-auto sm:h-56"
       : size === "xl"
-      ? "h-52 w-auto sm:h-64"
+      ? "h-52 w-auto sm:h-64 md:h-[268px]"
       : "h-36 w-auto sm:h-44";
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {

@@ -12,7 +12,12 @@ export type PhotoboxAccessoryType =
   | "bubble-otw"
   | "bubble-calon"
   | "bubble-skanic27"
-  | "logo-skanic";
+  | "logo-skanic"
+  | "star-sparkle"
+  | "heart-badge"
+  | "crown-juara"
+  | "retro-sunglasses"
+  | "badge-skanic2027";
 
 export interface PhotoboxPlacedAccessory {
   instanceId: string;
@@ -20,6 +25,7 @@ export interface PhotoboxPlacedAccessory {
   x: number; // Persentase posisi horizontal 5..95%
   y: number; // Persentase posisi vertikal 5..95%
   scale: number; // Nilai skala numerik 0.4 .. 2.2 (default 1.0)
+  rotation?: number; // Rotasi dalam derajat -180 .. 180 (default 0)
 }
 
 export interface AccessoryMeta {
@@ -106,11 +112,51 @@ export const PHOTOBOX_ACCESSORY_CATALOG: AccessoryMeta[] = [
   },
   {
     type: "bubble-skanic27",
-    label: 'Stiker "SKANIC 27"',
+    label: 'Stiker "SKANIC2027"',
     category: "Stiker Lucu",
     viewBox: "0 0 150 70",
     aspectRatio: 70 / 150,
+    baseWidthPct: 22,
+  },
+  {
+    type: "star-sparkle",
+    label: "Bintang Sparkle",
+    category: "Stiker Lucu",
+    viewBox: "0 0 120 120",
+    aspectRatio: 1,
+    baseWidthPct: 14,
+  },
+  {
+    type: "heart-badge",
+    label: "Stiker Hati SKANIC",
+    category: "Stiker Lucu",
+    viewBox: "0 0 120 110",
+    aspectRatio: 110 / 120,
+    baseWidthPct: 15,
+  },
+  {
+    type: "crown-juara",
+    label: "Mahkota Juara",
+    category: "Stiker Lucu",
+    viewBox: "0 0 140 100",
+    aspectRatio: 100 / 140,
+    baseWidthPct: 18,
+  },
+  {
+    type: "retro-sunglasses",
+    label: "Kacamata Keren",
+    category: "Vokasi",
+    viewBox: "0 0 170 68",
+    aspectRatio: 68 / 170,
     baseWidthPct: 24,
+  },
+  {
+    type: "badge-skanic2027",
+    label: "Lencana SKANIC2027",
+    category: "Sekolah",
+    viewBox: "0 0 160 72",
+    aspectRatio: 72 / 160,
+    baseWidthPct: 22,
   },
 ];
 
@@ -304,10 +350,74 @@ export const ACCESSORY_SVG_DATA: Record<PhotoboxAccessoryType, string> = {
   <g filter="url(#shadow-s27)">
     <rect x="6" y="8" width="138" height="52" rx="26" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
     <rect x="10" y="12" width="130" height="44" rx="22" fill="#0F172A"/>
-    <polygon points="32,24 34,29 39,29 35,32 37,37 32,34 27,37 29,32 25,29 30,29" fill="#FBBF24"/>
-    <text x="82" y="39" fill="#F8FAFC" font-family="'Plus Jakarta Sans', sans-serif" font-size="15" font-weight="900" text-anchor="middle" letter-spacing="1">
-      SKANIC 27
+    <polygon points="28,24 30,29 35,29 31,32 33,37 28,34 23,37 25,32 21,29 26,29" fill="#FBBF24"/>
+    <text x="84" y="39" fill="#F8FAFC" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="900" text-anchor="middle" letter-spacing="0.8">
+      SKANIC2027
     </text>
+  </g>
+</svg>`,
+
+  "star-sparkle": `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+  <filter id="shadow-star">
+    <feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity="0.22"/>
+  </filter>
+  <g filter="url(#shadow-star)">
+    <path d="M60,8 L72,44 L110,60 L72,76 L60,112 L48,76 L10,60 L48,44 Z" fill="#FBBF24" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="94" cy="24" r="7" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="26" cy="94" r="5" fill="#F472B6" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+</svg>`,
+
+  "heart-badge": `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+  <filter id="shadow-heart">
+    <feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity="0.22"/>
+  </filter>
+  <g filter="url(#shadow-heart)">
+    <path d="M60,96 C60,96 14,68 14,38 C14,22 27,12 40,12 C49,12 56,17 60,24 C64,17 71,12 80,12 C93,12 106,22 106,38 C106,68 60,96 60,96 Z" fill="#FB7185" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="38" cy="34" r="5" fill="#FFE4E6" opacity="0.8"/>
+  </g>
+</svg>`,
+
+  "crown-juara": `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+  <filter id="shadow-crown">
+    <feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity="0.25"/>
+  </filter>
+  <g filter="url(#shadow-crown)">
+    <path d="M18,78 L12,30 L44,52 L70,18 L96,52 L128,30 L122,78 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="18" y="74" width="104" height="14" rx="5" fill="#D97706" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="70" cy="18" r="6" fill="#FDE047" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="12" cy="30" r="5" fill="#FDE047" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="128" cy="30" r="5" fill="#FDE047" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+</svg>`,
+
+  "retro-sunglasses": `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 68" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+  <filter id="shadow-sunglass">
+    <feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity="0.25"/>
+  </filter>
+  <g filter="url(#shadow-sunglass)">
+    <rect x="8" y="14" width="66" height="40" rx="14" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.5"/>
+    <rect x="96" y="14" width="66" height="40" rx="14" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.5"/>
+    <path d="M74,26 Q85,20 96,26" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <line x1="20" y1="26" x2="36" y2="20" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+    <line x1="108" y1="26" x2="124" y2="20" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  </g>
+</svg>`,
+
+  "badge-skanic2027": `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 72" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+  <filter id="shadow-b27">
+    <feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity="0.25"/>
+  </filter>
+  <g filter="url(#shadow-b27)">
+    <rect x="8" y="10" width="144" height="52" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2.5"/>
+    <rect x="13" y="15" width="134" height="42" rx="12" fill="#1E3A8A"/>
+    <text x="80" y="34" fill="#93C5FD" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="800" text-anchor="middle" letter-spacing="1.2">SMKN 1 CIOMAS</text>
+    <text x="80" y="49" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="900" text-anchor="middle" letter-spacing="1">SKANIC2027</text>
   </g>
 </svg>`,
 };

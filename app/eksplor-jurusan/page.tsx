@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Compass } from "lucide-react";
 import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { ExploreMajorsClient } from "@/components/pages/ExploreMajorsClient";
@@ -11,7 +12,9 @@ export default function EksplorJurusanPage() {
         title="Eksplor Jurusan SMKN 1 Ciomas"
         description="Pelajari fokus keahlian setiap jurusan atau ikuti kuis interaktif untuk menemukan jurusan yang paling cocok dengan minatmu."
       />
-      <ExploreMajorsClient />
+      <Suspense fallback={null}>
+        <ExploreMajorsClient />
+      </Suspense>
     </div>
   );
 }

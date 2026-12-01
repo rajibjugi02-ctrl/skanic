@@ -391,7 +391,7 @@ export function PhotoboxStudio() {
     const name = profile?.fullName || session?.user?.name || "Calon Siswa";
     const school = profile?.schoolOrigin || "SMP/MTs";
     const major = profile?.desiredMajor || "SMKN 1 Ciomas";
-    return `Siap berkarya menuju SKANIC 2027! Saya ${name} dari ${school} siap mengikuti SKANIC Open House 2027 dan mengeksplorasi jurusan ${major} di SMKN 1 Ciomas. #SKANICOpenHouse2027 #SMKN1Ciomas`;
+    return `Siap berkarya menuju SKANIC2027! Saya ${name} dari ${school} siap mengikuti SKANIC2027 dan mengeksplorasi jurusan ${major} di SMKN 1 Ciomas. #SKANIC2027 #SMKN1Ciomas`;
   }, [profile?.desiredMajor, profile?.fullName, profile?.schoolOrigin, session?.user?.name]);
 
   const handleCopyCaption = async () => {
@@ -832,7 +832,7 @@ export function PhotoboxStudio() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={OVERLAY_SRC}
-              alt="Frame Resmi SKANIC Open House 2027"
+              alt="Frame Resmi SKANIC2027"
               draggable={false}
               className="pointer-events-none absolute inset-0 z-20 h-full w-full object-cover select-none"
             />

@@ -68,6 +68,7 @@ const CATEGORY_STYLE: Record<
 export function ExploreEskulClient() {
   const [selectedCategory, setSelectedCategory] =
     useState<ExtracurricularCategory>("Semua");
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const filtered =
     selectedCategory === "Semua"
@@ -127,15 +128,25 @@ export function ExploreEskulClient() {
                 className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white p-4 shadow-2xs transition-all duration-200 hover:border-blue-200 hover:shadow-lg"
               >
                 <div>
-                  {/* Top Vector SVG Mockup with Subtle Scale on Hover */}
-                  <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-slate-50">
-                    <motion.div
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                      className="origin-center"
-                    >
-                      <ExtracurricularSvgMockup id={item.id} />
-                    </motion.div>
+                  {/* Photo or Vector SVG Mockup */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-100 bg-slate-50">
+                    {item.image && !failedImages[item.id] ? (
+                      <img
+                        src={item.image}
+                        alt={`Kegiatan ekstrakurikuler ${item.name} SMKN 1 Ciomas`}
+                        onError={() =>
+                          setFailedImages((prev) => ({
+                            ...prev,
+                            [item.id]: true,
+                          }))
+                        }
+                        className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-105 [&>svg]:h-full [&>svg]:w-full">
+                        <ExtracurricularSvgMockup id={item.id} />
+                      </div>
+                    )}
                   </div>
 
                   {/* Header Badge Row */}

@@ -18,9 +18,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SKANIC Open House 2027 | SMKN 1 Ciomas",
+  title: "SKANIC2027 | SMKN 1 Ciomas",
   description:
-    "Portal resmi informasi Open House, pengenalan jurusan, tur sekolah virtual, dan twibbon SMKN 1 Ciomas 2027.",
+    "Portal resmi informasi SKANIC2027, pengenalan jurusan, tur sekolah virtual, ekstrakurikuler, dan photobox SMKN 1 Ciomas.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
